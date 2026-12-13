@@ -31,8 +31,8 @@ export function HeroSection() {
       return "inset(0% 0% 0% 0%)";
     }
     const t = Math.min(1, Math.max(0, (v - 0.04) / 0.48));
-    const top = (t * 26).toFixed(2);
-    const bottom = (t * 28).toFixed(2);
+    const top = (t * 22).toFixed(2);
+    const bottom = (t * 34).toFixed(2);
     return `inset(${top}% 0% ${bottom}% 0%)`;
   });
 
@@ -231,7 +231,7 @@ export function HeroSection() {
         </motion.div>
 
         {/* Per-Scroll Animated Signature Drawing Across the Shrunk Box */}
-        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-0 -translate-y-8 sm:translate-y-0 z-30 flex items-center justify-center">
           <SignatureSvg
             className="w-64 sm:w-80 h-56 drop-shadow-[0_0_22px_rgba(226,199,153,0.5)]"
             color="#E2C799"
