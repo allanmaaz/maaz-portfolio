@@ -32,13 +32,13 @@ export function TrackSplitSection({ onSelectTrack }: TrackSplitSectionProps) {
         />
       </div>
 
-      {/* Right Edge Cutout Portrait */}
+      {/* Right Edge Cartoon Cutout Portrait */}
       <div
         aria-hidden="true"
         className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-72 h-72 pointer-events-none select-none"
       >
         <img
-          src="/portrait-cutout.png"
+          src="/portrait-cartoon.png"
           alt=""
           className="w-full h-full object-contain scale-x-[-1] drop-shadow-[0_18px_28px_rgba(74,16,29,0.22)]"
         />
