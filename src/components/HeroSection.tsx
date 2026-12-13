@@ -78,9 +78,9 @@ export function HeroSection() {
 
         <motion.div
           style={{ opacity: manifestoOpacity }}
-          className="pointer-events-none absolute top-20 sm:top-24 inset-x-0 z-10 flex flex-col items-center justify-center gap-1.5"
+          className="pointer-events-none absolute top-20 sm:top-20 inset-x-0 z-10 flex flex-col items-center justify-center gap-1.5"
         >
-          <MonogramLogo className="w-7 h-7" color="#F5EFE6" />
+          <MonogramLogo className="w-7 h-7 sm:hidden" color="#F5EFE6" />
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#E2C799]">
             MESSAGE FROM MAAZ
           </p>
