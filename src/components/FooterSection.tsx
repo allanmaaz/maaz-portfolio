@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { navigateTo } from "@/lib/navigation";
 
 interface FooterSectionProps {
@@ -75,6 +75,8 @@ function AnimatedFanCard({
 
 export function FooterSection({ onOpenResume }: FooterSectionProps) {
   const arcRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const headingInView = useInView(headingRef, { once: true, amount: 0.4 });
   const { scrollYProgress } = useScroll({
     target: arcRef,
     offset: ["start end", "center center"],
@@ -85,15 +87,49 @@ export function FooterSection({ onOpenResume }: FooterSectionProps) {
       id="connect"
       className="relative w-full bg-[#F5EFE6] text-[#240A10] pt-20 overflow-hidden"
     >
-      {/* Section Heading */}
-      <div className="text-center px-4 mb-10">
+      {/* Section Heading: Kinetic blur-to-focus + calligraphic ink-sweep */}
+      <div ref={headingRef} className="text-center px-4 mb-10">
         <h2 className="leading-[0.9] uppercase">
-          <span className="block font-display text-3xl sm:text-5xl font-bold text-[#240A10]">
-            WHAT&apos;S UP
-          </span>
-          <span className="block font-serif text-3xl sm:text-5xl font-normal text-[#6B1829]">
+          <motion.span
+            initial={{ letterSpacing: "0.24em" }}
+            animate={
+              headingInView ? { letterSpacing: "0em" } : { letterSpacing: "0.24em" }
+            }
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="block font-display text-3xl sm:text-5xl font-bold text-[#240A10]"
+          >
+            {"WHAT'S UP".split("").map((char, idx) => (
+              <motion.span
+                key={idx}
+                initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={
+                  headingInView
+                    ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                    : { opacity: 0, y: 14, filter: "blur(6px)" }
+                }
+                transition={{
+                  duration: 0.42,
+                  delay: 0.05 + idx * 0.035,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block"
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </motion.span>
+          <motion.span
+            initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0, y: 12 }}
+            animate={
+              headingInView
+                ? { clipPath: "inset(0 0% 0 0)", opacity: 1, y: 0 }
+                : { clipPath: "inset(0 100% 0 0)", opacity: 0, y: 12 }
+            }
+            transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="block font-serif text-3xl sm:text-5xl font-normal text-[#6B1829]"
+          >
             ON SOCIALS
-          </span>
+          </motion.span>
         </h2>
       </div>
 

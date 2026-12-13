@@ -1,6 +1,17 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { TopographyBg } from "./TopographyBg";
+
+const EDITORIAL_QUOTE_WORDS = [
+  "Since", "writing", "my", "first", "concurrent", "Java", "threads,",
+  "I've", "worked", "tirelessly", "to", "ship", "systems", "that",
+  "hold", "up", "in", "production.",
+];
+
+const AIGENTRA_SUBTEXT_WORDS =
+  "Zero LLM payment tools. Ed25519 JWS cryptographic receipts & RFC 8785 canonicalization.".split(
+    " "
+  );
 
 export function CollageSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -11,6 +22,12 @@ export function CollageSection() {
 
   const slowY = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const fastY = useTransform(scrollYProgress, [0, 1], [80, -80]);
+
+  const aigentraTextRef = useRef<HTMLDivElement>(null);
+  const aigentraInView = useInView(aigentraTextRef, { once: true, amount: 0.4 });
+
+  const quoteRef = useRef<HTMLDivElement>(null);
+  const quoteInView = useInView(quoteRef, { once: true, amount: 0.4 });
 
   return (
     <section
@@ -130,14 +147,53 @@ export function CollageSection() {
                   308 TESTS GREEN
                 </span>
               </div>
-              <div className="relative z-10">
+              <div ref={aigentraTextRef} className="relative z-10">
                 <h3 className="font-display text-4xl sm:text-5xl font-bold uppercase text-[#F5EFE6] tracking-tight">
-                  THE AI PROPOSES.
-                  <br />
-                  <span className="text-[#E2C799]">AIGENTRA AUTHORIZES.</span>
+                  <motion.span
+                    initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.4 }}
+                    animate={
+                      aigentraInView
+                        ? { clipPath: "inset(0 0% 0 0)", opacity: 1 }
+                        : { clipPath: "inset(0 100% 0 0)", opacity: 0.4 }
+                    }
+                    transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                    className="block"
+                  >
+                    THE AI PROPOSES.
+                  </motion.span>
+                  <motion.span
+                    initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.4 }}
+                    animate={
+                      aigentraInView
+                        ? { clipPath: "inset(0 0% 0 0)", opacity: 1 }
+                        : { clipPath: "inset(0 100% 0 0)", opacity: 0.4 }
+                    }
+                    transition={{ duration: 0.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="block text-[#E2C799]"
+                  >
+                    AIGENTRA AUTHORIZES.
+                  </motion.span>
                 </h3>
                 <p className="text-sm text-[#F5EFE6]/80 mt-3 max-w-md">
-                  Zero LLM payment tools. Ed25519 JWS cryptographic receipts &amp; RFC 8785 canonicalization.
+                  {AIGENTRA_SUBTEXT_WORDS.map((word, idx) => (
+                    <motion.span
+                      key={idx}
+                      initial={{ opacity: 0, filter: "blur(4px)", y: 4 }}
+                      animate={
+                        aigentraInView
+                          ? { opacity: 1, filter: "blur(0px)", y: 0 }
+                          : { opacity: 0, filter: "blur(4px)", y: 4 }
+                      }
+                      transition={{
+                        duration: 0.28,
+                        delay: 0.62 + idx * 0.035,
+                        ease: "easeOut",
+                      }}
+                      className="inline-block mr-[0.28em]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
                 </p>
               </div>
             </div>
@@ -176,18 +232,55 @@ export function CollageSection() {
 
         {/* Row 3 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          <div
+            ref={quoteRef}
             className="md:col-span-5 md:col-start-2 space-y-3 text-[#240A10]"
           >
             <p className="font-serif text-2xl sm:text-3xl leading-snug">
-              Since writing my first concurrent Java threads, I&apos;ve worked{" "}
-              <strong className="font-semibold text-[#6B1829]">tirelessly</strong> to ship systems that hold up in production.
+              {EDITORIAL_QUOTE_WORDS.map((word, idx) => {
+                const isHighlight = word === "tirelessly";
+                const delay = 0.08 + idx * 0.038;
+
+                return (
+                  <span
+                    key={idx}
+                    className="inline-block overflow-hidden align-bottom mr-[0.26em] pb-0.5"
+                  >
+                    <motion.span
+                      initial={{ y: "115%", opacity: 0, rotate: 2 }}
+                      animate={
+                        quoteInView
+                          ? { y: "0%", opacity: 1, rotate: 0 }
+                          : { y: "115%", opacity: 0, rotate: 2 }
+                      }
+                      transition={{
+                        duration: 0.52,
+                        delay,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`inline-block relative ${
+                        isHighlight ? "font-semibold text-[#6B1829]" : ""
+                      }`}
+                    >
+                      {word}
+                      {isHighlight && (
+                        <motion.span
+                          initial={{ scaleX: 0 }}
+                          animate={quoteInView ? { scaleX: 1 } : { scaleX: 0 }}
+                          transition={{
+                            duration: 0.45,
+                            delay: delay + 0.25,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#6B1829]/70 origin-left"
+                        />
+                      )}
+                    </motion.span>
+                  </span>
+                );
+              })}
             </p>
-          </motion.div>
+          </div>
 
           <motion.div
             style={{ y: slowY }}
