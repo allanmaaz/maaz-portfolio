@@ -8,7 +8,7 @@ const PRELOAD_ASSETS = [
   "/portrait.png",
 ];
 
-const MIN_DISPLAY_MS = 2500;
+const MIN_DISPLAY_MS = 1250;
 
 export function IntroLoader() {
   const [progress, setProgress] = useState(0);
@@ -44,10 +44,10 @@ export function IntroLoader() {
       img.src = src;
     });
 
-    // Smoothly advance percentage over ~2.5s
+    // Smoothly advance percentage over ~1.25s
     const timer = setInterval(() => {
       setProgress((prev) => (prev < 96 ? Math.min(96, prev + 2) : prev));
-    }, 52);
+    }, 26);
 
     const minTimer = setTimeout(() => {
       minTimeReady = true;
@@ -58,7 +58,7 @@ export function IntroLoader() {
       assetsReady = true;
       minTimeReady = true;
       tryFinish();
-    }, 3500);
+    }, 2200);
 
     return () => {
       cancelled = true;
