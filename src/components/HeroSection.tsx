@@ -62,7 +62,7 @@ export function HeroSection() {
 
         <motion.div
           style={{ opacity: manifestoOpacity }}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center overflow-hidden select-none"
+          className="pointer-events-none absolute inset-x-0 bottom-[16%] sm:inset-0 z-10 flex flex-col justify-center overflow-hidden select-none"
         >
           <div className="animate-marquee-slow flex whitespace-nowrap">
             <span className="font-serif text-5xl sm:text-7xl md:text-8xl tracking-tight text-[#E2C799] pr-8">
@@ -125,7 +125,7 @@ export function HeroSection() {
                   : { x: tilt.x, y: tilt.y, rotateX: tilt.rx, rotateY: tilt.ry, scale: 1 }
               }
               transition={{ type: "spring", stiffness: 130, damping: 18 }}
-              className="relative w-[82vh] h-[82vh] sm:w-[92vh] sm:h-[92vh] max-w-none flex items-end justify-center animate-portrait-breathe"
+              className="relative w-[138vw] h-[78vh] sm:w-[94vh] sm:h-[94vh] max-w-none flex items-end justify-center animate-portrait-breathe"
             >
               <FluidPortraitReveal
                 baseSrc="/portrait-cutout.png"
