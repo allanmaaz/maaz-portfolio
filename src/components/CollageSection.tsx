@@ -27,7 +27,14 @@ export function CollageSection() {
       <div className="relative z-10 max-w-[1320px] mx-auto space-y-20 sm:space-y-28">
         {/* Row 1 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-          <motion.div style={{ y: slowY }} className="md:col-span-5 md:col-start-2">
+          <motion.div
+            style={{ y: slowY }}
+            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 md:col-start-2"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/75 mb-2">
               JAVA &amp; MULTITHREADING, 2024
             </p>
@@ -53,17 +60,30 @@ export function CollageSection() {
             </div>
           </motion.div>
 
-          <div className="md:col-span-4 md:col-start-9 space-y-3 text-[#F5EFE6]">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-4 md:col-start-9 space-y-3 text-[#F5EFE6]"
+          >
             <p className="font-serif text-2xl sm:text-3xl leading-snug">
               It doesn&apos;t matter <strong className="font-semibold text-[#E2C799]">where</strong> you start,
               it&apos;s <strong className="font-semibold text-[#E2C799]">how</strong> you progress from there.
             </p>
-          </div>
+          </motion.div>
         </div>
 
         {/* Row 2 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <motion.div style={{ y: fastY }} className="md:col-span-3">
+          <motion.div
+            style={{ y: fastY }}
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-3"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/80 mb-2">
               CLIENT PRODUCTION, 2025
             </p>
@@ -86,7 +106,14 @@ export function CollageSection() {
             </div>
           </motion.div>
 
-          <motion.div style={{ y: slowY }} className="md:col-span-6">
+          <motion.div
+            style={{ y: slowY }}
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-6"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/85 mb-2">
               AIGENTRA, 2026
             </p>
@@ -116,7 +143,14 @@ export function CollageSection() {
             </div>
           </motion.div>
 
-          <motion.div style={{ y: fastY }} className="md:col-span-3">
+          <motion.div
+            style={{ y: fastY }}
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-3"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#240A10]/75 md:text-[#F5EFE6]/80 mb-2">
               HACKATHONS, 2026
             </p>
@@ -142,14 +176,27 @@ export function CollageSection() {
 
         {/* Row 3 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6">
-          <div className="md:col-span-5 md:col-start-2 space-y-3 text-[#240A10]">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 md:col-start-2 space-y-3 text-[#240A10]"
+          >
             <p className="font-serif text-2xl sm:text-3xl leading-snug">
               Since writing my first concurrent Java threads, I&apos;ve worked{" "}
               <strong className="font-semibold text-[#6B1829]">tirelessly</strong> to ship systems that hold up in production.
             </p>
-          </div>
+          </motion.div>
 
-          <motion.div style={{ y: slowY }} className="md:col-span-4 md:col-start-8">
+          <motion.div
+            style={{ y: slowY }}
+            initial={{ opacity: 0, y: 36, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-4 md:col-start-8"
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B1829] mb-2">
               SAYN &amp; SENTINELFLOW, 2026
             </p>
