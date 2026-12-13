@@ -1,19 +1,20 @@
 import { useState, useEffect } from "react";
 import { Lock, X, ArrowUpRight } from "lucide-react";
 import { MonogramLogo } from "./SignatureSvg";
+import { navigateTo } from "@/lib/navigation";
 
 interface NavbarProps {
   onOpenResume: () => void;
 }
 
 const NAV_LINKS = [
-  { label: "01 // HOME", href: "#hero" },
-  { label: "02 // MANIFESTO", href: "#manifesto" },
-  { label: "03 // JOURNEY", href: "#collage" },
-  { label: "04 // DISCIPLINES", href: "#disciplines" },
-  { label: "05 // HALL OF FAME", href: "#hall-of-fame" },
-  { label: "06 // STACK & TOOLS", href: "#stack" },
-  { label: "07 // CONNECT", href: "#connect" },
+  { label: "01 // HOME", href: "/" },
+  { label: "02 // MANIFESTO", href: "/manifesto" },
+  { label: "03 // JOURNEY", href: "/journey" },
+  { label: "04 // DISCIPLINES", href: "/disciplines" },
+  { label: "05 // HALL OF FAME", href: "/hall-of-fame" },
+  { label: "06 // STACK & TOOLS", href: "/stack" },
+  { label: "07 // CONNECT", href: "/connect" },
 ];
 
 export function Navbar({ onOpenResume }: NavbarProps) {
@@ -52,7 +53,11 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between">
           {/* Desktop Left Wordmark / Mobile Left Resume CTA */}
           <a
-            href="#hero"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/");
+            }}
             className={`hidden sm:flex pointer-events-auto group flex-col leading-[0.88] transition-colors duration-300 ${
               isDarkHeader ? "text-[#F5EFE6]" : "text-[#240A10]"
             }`}
@@ -75,7 +80,11 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           </button>
 
           <a
-            href="#hero"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/");
+            }}
             aria-label="Mohammed Maaz Home"
             className={`pointer-events-auto hidden sm:flex items-center justify-center transition-colors duration-300 ${
               isDarkHeader ? "text-[#F5EFE6]" : "text-[#240A10]"
@@ -139,7 +148,11 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  navigateTo(item.href);
+                }}
                 className="group flex items-baseline justify-between border-b border-[#F5EFE6]/10 pb-3 hover:border-[#E2C799] transition-colors"
               >
                 <span className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight group-hover:text-[#E2C799] transition-colors">

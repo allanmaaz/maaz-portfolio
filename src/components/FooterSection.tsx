@@ -1,3 +1,5 @@
+import { navigateTo } from "@/lib/navigation";
+
 interface FooterSectionProps {
   onOpenResume: () => void;
 }
@@ -24,7 +26,11 @@ export function FooterSection({ onOpenResume }: FooterSectionProps) {
           {FAN_CARDS.map((card) => (
             <a
               key={card.name}
-              href="#hall-of-fame"
+              href="/hall-of-fame"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo("/hall-of-fame");
+              }}
               style={{ transform: `rotate(${card.rot})` }}
               className={`group relative w-24 sm:w-36 h-36 sm:h-52 rounded-xl shadow-xl overflow-hidden p-3 sm:p-4 flex flex-col justify-between bg-[#1A0A0E] text-[#F5EFE6] border border-[#E2C799]/20 transition-transform duration-300 hover:-translate-y-4 hover:z-20 ${card.y}`}
             >

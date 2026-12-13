@@ -1,5 +1,6 @@
 import { CornerDownRight } from "lucide-react";
 import { TopographyBg } from "./TopographyBg";
+import { navigateTo } from "@/lib/navigation";
 import type { ProjectCategory } from "@/data/portfolio";
 
 interface TrackSplitSectionProps {
@@ -9,8 +10,7 @@ interface TrackSplitSectionProps {
 export function TrackSplitSection({ onSelectTrack }: TrackSplitSectionProps) {
   const handleSelect = (category: ProjectCategory) => {
     onSelectTrack(category);
-    const el = document.getElementById("hall-of-fame");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    navigateTo("/hall-of-fame");
   };
 
   return (

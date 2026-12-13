@@ -4,6 +4,7 @@ import { ArrowDown, Hand } from "lucide-react";
 import { TopographyBg } from "./TopographyBg";
 import { MonogramLogo, SignatureSvg } from "./SignatureSvg";
 import { FluidPortraitReveal } from "./FluidPortraitReveal";
+import { navigateTo } from "@/lib/navigation";
 
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -174,7 +175,11 @@ export function HeroSection() {
           {/* Desktop Bottom-Left Flagship Widget */}
           <motion.a
             style={{ opacity: heroUiOpacity }}
-            href="#hall-of-fame"
+            href="/hall-of-fame"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/hall-of-fame");
+            }}
             className="hidden sm:block sm:absolute sm:left-8 sm:bottom-8 z-30 group bg-[#EBE1D3]/90 backdrop-blur-sm border border-[#6B1829]/20 p-3.5 w-48 notched-card-sm hover:border-[#6B1829] transition-colors text-[#240A10]"
           >
             <div className="text-center space-y-2">
@@ -208,7 +213,11 @@ export function HeroSection() {
           {/* Desktop Bottom-Right Scroll Cue */}
           <motion.a
             style={{ opacity: heroUiOpacity }}
-            href="#manifesto"
+            href="/manifesto"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo("/manifesto");
+            }}
             className="hidden sm:inline-flex sm:absolute sm:right-8 sm:bottom-8 z-30 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#240A10] hover:text-[#6B1829] transition-colors"
           >
             <span>Scroll</span>

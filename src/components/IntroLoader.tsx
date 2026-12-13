@@ -1,69 +1,104 @@
-
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { MonogramLogo } from "./SignatureSvg";
 
-export function IntroLoader({ motionPaused }: { motionPaused: boolean }) {
+const PRELOAD_ASSETS = [
+  "/portrait-cutout.png",
+  "/portrait-cartoon.png",
+  "/portrait.png",
+];
+
+export function IntroLoader() {
+  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(false);
-    }, motionPaused ? 300 : 1250);
-    return () => clearTimeout(timer);
-  }, [motionPaused]);
+    let loadedCount = 0;
+    let cancelled = false;
+
+    const finish = () => {
+      if (cancelled) return;
+      setProgress(100);
+      setTimeout(() => {
+        if (!cancelled) setVisible(false);
+      }, 320);
+    };
+
+    const tickProgress = () => {
+      loadedCount += 1;
+      if (cancelled) return;
+      const pct = Math.min(95, Math.round((loadedCount / PRELOAD_ASSETS.length) * 90));
+      setProgress((prev) => Math.max(prev, pct));
+      if (loadedCount >= PRELOAD_ASSETS.length) {
+        finish();
+      }
+    };
+
+    PRELOAD_ASSETS.forEach((src) => {
+      const img = new Image();
+      img.onload = tickProgress;
+      img.onerror = tickProgress;
+      img.src = src;
+    });
+
+    // Smooth visual progress floor & safety timeout
+    const timer = setInterval(() => {
+      setProgress((prev) => (prev < 88 ? prev + 6 : prev));
+    }, 80);
+
+    const maxTimeout = setTimeout(finish, 1800);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      clearTimeout(maxTimeout);
+    };
+  }, []);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          role="status"
-          aria-label="Loading Mohammed Maaz portfolio"
           initial={{ y: 0 }}
-          exit={
-            motionPaused
-              ? { opacity: 0 }
-              : { y: "-100%", transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] } }
-          }
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-[#D2FF00] px-6 py-8 text-[#0A0A0C]"
+          exit={{ y: "-100%" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] bg-[#1A0A0E] text-[#F5EFE6] flex flex-col items-center justify-between p-8 select-none"
         >
-          <div aria-hidden="true" />
+          <div className="w-full max-w-[1440px] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-[#E2C799]/75">
+            <span>ALLANMAAZ // PORTFOLIO</span>
+            <span>EST. 2024</span>
+          </div>
 
-          {/* Centered Geometric MM Mark (Lando LN-inspired) */}
-          <motion.div
-            initial={motionPaused ? false : { scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="flex items-center justify-center"
-          >
-            <svg
-              width="64"
-              height="64"
-              viewBox="0 0 64 64"
-              fill="none"
-              aria-hidden="true"
+          <div className="flex flex-col items-center gap-6">
+            <motion.div
+              animate={{ scale: [0.96, 1.04, 0.96] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             >
-              <motion.path
-                d="M10 50V14L24 34L32 22L40 34L54 14V50"
-                stroke="#0A0A0C"
-                strokeWidth="6"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-                initial={motionPaused ? { pathLength: 1 } : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-              />
-            </svg>
-          </motion.div>
+              <MonogramLogo className="w-12 h-12" color="#F5EFE6" />
+            </motion.div>
 
-          {/* Bottom Micro Label */}
-          <motion.div
-            initial={motionPaused ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.35, delay: 0.15 }}
-            className="font-[family-name:var(--font-syne)] text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#0A0A0C]"
-          >
-            LOAD MAAZ
-          </motion.div>
+            <div className="text-center space-y-1">
+              <p className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.14em] text-[#F5EFE6]">
+                MOHAMMED <span className="font-serif font-normal italic text-[#E2C799]">Maaz</span>
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5EFE6]/55">
+                LOADING EXPERIENCE &bull; {progress}%
+              </p>
+            </div>
+
+            <div className="w-52 sm:w-64 h-[2px] bg-[#F5EFE6]/15 overflow-hidden rounded-full">
+              <motion.div
+                className="h-full bg-gradient-to-r from-[#6B1829] to-[#E2C799]"
+                initial={{ width: "0%" }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.2 }}
+              />
+            </div>
+          </div>
+
+          <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F5EFE6]/45">
+            SYSTEMS &bull; AI &bull; FULL-STACK
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
