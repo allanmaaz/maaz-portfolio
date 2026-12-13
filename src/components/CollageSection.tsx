@@ -31,16 +31,22 @@ export function CollageSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/75 mb-2">
               JAVA &amp; MULTITHREADING, 2024
             </p>
-            <div className="aspect-[4/3] bg-[#310A13] border border-[#E2C799]/20 p-6 flex flex-col justify-between shadow-xl">
-              <div className="flex items-center justify-between font-mono text-[10px] text-[#E2C799]">
+            <div className="group relative aspect-[4/3] bg-[#310A13] border border-[#E2C799]/25 p-6 flex flex-col justify-between shadow-xl overflow-hidden">
+              <img
+                src="/cards/threads.jpg"
+                alt="Threads and DSA"
+                className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
+              <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-[#E2C799]">
                 <span>CHAPTER 01 // IGNITION</span>
                 <span>CONCURRENCY</span>
               </div>
-              <div className="space-y-1">
+              <div className="relative z-10 space-y-1">
                 <p className="font-display text-3xl uppercase text-[#F5EFE6]">
                   THREADS &amp; DSA
                 </p>
-                <p className="text-xs text-[#F5EFE6]/70 leading-relaxed">
+                <p className="text-xs text-[#F5EFE6]/80 leading-relaxed">
                   Built rock-solid Java memory models, concurrent thread pools, and systematic LeetCode problem solving.
                 </p>
               </div>
@@ -61,13 +67,19 @@ export function CollageSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/80 mb-2">
               CLIENT PRODUCTION, 2025
             </p>
-            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+            <div className="group relative aspect-square bg-[#5A1826] border border-[#F5EFE6]/20 p-5 flex flex-col justify-between text-[#F5EFE6] overflow-hidden shadow-xl">
+              <img
+                src="/cards/web3d.jpg"
+                alt="3D and Web Production"
+                className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
+              <span className="relative z-10 font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
                 LIVE DEPLOYMENTS
               </span>
-              <div>
+              <div className="relative z-10">
                 <p className="font-display text-2xl uppercase">3D &amp; WEB</p>
-                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                <p className="text-[11px] text-[#F5EFE6]/80 mt-1">
                   Shipped real-world restaurant &amp; campus portals on Vercel, Netlify &amp; Cloudflare.
                 </p>
               </div>
@@ -78,21 +90,26 @@ export function CollageSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/85 mb-2">
               AIGENTRA, 2026
             </p>
-            <div className="aspect-[16/11] bg-[#1A0A0E] border border-[#E2C799]/40 p-7 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden">
-              <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#6B1829]/40 blur-2xl pointer-events-none" />
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#E2C799]">
+            <div className="group relative aspect-[16/11] bg-[#1A0A0E] border border-[#E2C799]/40 p-7 sm:p-10 flex flex-col justify-between shadow-2xl overflow-hidden">
+              <img
+                src="/cards/aigentra.jpg"
+                alt="AIGENTRA Cryptographic Seal"
+                className="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/55 to-[#1A0A0E]/35" />
+              <div className="relative z-10 flex items-center justify-between font-mono text-[11px] text-[#E2C799]">
                 <span>01 // DETERMINISTIC AUTHORITY</span>
                 <span className="px-2 py-0.5 bg-[#6B1829] text-[#F5EFE6] font-bold">
                   308 TESTS GREEN
                 </span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <h3 className="font-display text-4xl sm:text-5xl font-bold uppercase text-[#F5EFE6] tracking-tight">
                   THE AI PROPOSES.
                   <br />
                   <span className="text-[#E2C799]">AIGENTRA AUTHORIZES.</span>
                 </h3>
-                <p className="text-sm text-[#F5EFE6]/75 mt-3 max-w-md">
+                <p className="text-sm text-[#F5EFE6]/80 mt-3 max-w-md">
                   Zero LLM payment tools. Ed25519 JWS cryptographic receipts &amp; RFC 8785 canonicalization.
                 </p>
               </div>
@@ -103,13 +120,19 @@ export function CollageSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#240A10]/75 md:text-[#F5EFE6]/80 mb-2">
               HACKATHONS, 2026
             </p>
-            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+            <div className="group relative aspect-square bg-[#5A1826] border border-[#F5EFE6]/20 p-5 flex flex-col justify-between text-[#F5EFE6] overflow-hidden shadow-xl">
+              <img
+                src="/cards/hackathons.jpg"
+                alt="Hackathons"
+                className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
+              <span className="relative z-10 font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
                 SIH &amp; FETCH-A-THON
               </span>
-              <div>
+              <div className="relative z-10">
                 <p className="font-display text-2xl uppercase">18+ SHIPPED</p>
-                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                <p className="text-[11px] text-[#F5EFE6]/80 mt-1">
                   Multi-agent security swarms &amp; distributed systems built under pressure.
                 </p>
               </div>
@@ -130,13 +153,19 @@ export function CollageSection() {
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B1829] mb-2">
               SAYN &amp; SENTINELFLOW, 2026
             </p>
-            <div className="aspect-[4/3] bg-[#EBE1D3] border border-[#6B1829]/20 p-6 flex flex-col justify-between text-[#240A10] shadow-lg">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B1829]">
+            <div className="group relative aspect-[4/3] bg-[#1A0A0E] border border-[#6B1829]/30 p-6 flex flex-col justify-between text-[#F5EFE6] shadow-xl overflow-hidden">
+              <img
+                src="/cards/sentinel.jpg"
+                alt="Edge and Autonomy"
+                className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
+              <span className="relative z-10 font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
                 ANDROID IME &amp; 5-AGENT SWARM
               </span>
-              <div>
+              <div className="relative z-10">
                 <p className="font-display text-2xl uppercase">EDGE &amp; AUTONOMY</p>
-                <p className="text-xs text-[#240A10]/75 mt-1">
+                <p className="text-xs text-[#F5EFE6]/80 mt-1">
                   Kotlin system overlay, Cloudflare Workers AI gateway, and Fetch.ai uAgents security swarm.
                 </p>
               </div>
