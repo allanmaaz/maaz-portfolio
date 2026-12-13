@@ -53,8 +53,8 @@ export function FluidPortraitReveal({
     let time = 0;
     let autoPhase = 0;
     const mountTime = performance.now();
-    // Wait ~2s after the 1.25s IntroLoader clears before starting ambient reveal
-    const AUTO_START_DELAY_MS = 3500;
+    // Wait ~1.25s after the 1.25s IntroLoader clears before starting ambient reveal
+    const AUTO_START_DELAY_MS = 2600;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -93,9 +93,11 @@ export function FluidPortraitReveal({
 
       // Autonomous multi-point wandering reveal when user is not actively hovering
       const now = performance.now();
+      const elapsedAfterDelay = now - mountTime - AUTO_START_DELAY_MS;
+      const autoRamp = Math.min(1, Math.max(0, elapsedAfterDelay / 900));
       if (
         !lockedRef.current &&
-        now - mountTime > AUTO_START_DELAY_MS &&
+        elapsedAfterDelay > 0 &&
         now - lastHoverTimeRef.current > 900
       ) {
         const rect = container.getBoundingClientRect();
@@ -162,11 +164,13 @@ export function FluidPortraitReveal({
             maskCtx.fillStyle = "#000000";
 
             for (const b of blobs) {
-              const r = b.radius * dpr * (0.35 + 0.65 * b.life);
+              // Smooth bell-curve bloom in and melt out (zero sudden pop)
+              const bell = Math.sin(Math.min(1, Math.max(0, b.life)) * Math.PI);
+              const r = b.radius * dpr * (0.25 + 0.75 * bell);
               const px = b.x * dpr;
               const py = b.y * dpr;
 
-              maskCtx.globalAlpha = Math.min(1, b.life * 1.4);
+              maskCtx.globalAlpha = Math.min(1, bell * 1.25) * (autoRamp > 0 ? autoRamp : 1);
               maskCtx.beginPath();
               const steps = 16;
               for (let s = 0; s <= steps; s++) {
