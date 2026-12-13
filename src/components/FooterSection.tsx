@@ -1,20 +1,85 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { navigateTo } from "@/lib/navigation";
 
 interface FooterSectionProps {
   onOpenResume: () => void;
 }
 
-const FAN_CARDS = [
-  { name: "AIGENTRA", tag: "308 TESTS", img: "/cards/aigentra.jpg", rot: "-14deg", y: "translate-y-10", z: "z-0" },
-  { name: "SANSEND", tag: "50GB+ S3", img: "/cards/sansend.jpg", rot: "-9deg", y: "translate-y-5", z: "z-10" },
-  { name: "SAYN", tag: "ANDROID IME", img: "/cards/sayn.jpg", rot: "-4deg", y: "translate-y-2", z: "z-20" },
-  { name: "MAAZ", tag: "PORTRAIT", img: "/portrait.png", rot: "0deg", y: "-translate-y-2", z: "z-30" },
-  { name: "SENTINEL", tag: "5-AGENT AI", img: "/cards/sentinel.jpg", rot: "4deg", y: "translate-y-2", z: "z-20" },
-  { name: "ZWAPY", tag: "GEMINI AI", img: "/cards/zwapy.jpg", rot: "9deg", y: "translate-y-5", z: "z-10" },
-  { name: "GRUB 3D", tag: "THREE.JS", img: "/cards/grub3d.jpg", rot: "14deg", y: "translate-y-10", z: "z-0" },
+interface FanCardData {
+  name: string;
+  tag: string;
+  img: string;
+  rot: number;
+  targetY: number;
+  offsetFromCenter: number;
+  z: string;
+}
+
+const FAN_CARDS: FanCardData[] = [
+  { name: "AIGENTRA", tag: "308 TESTS", img: "/cards/aigentra.jpg", rot: -14, targetY: 40, offsetFromCenter: -3, z: "z-0" },
+  { name: "SANSEND", tag: "50GB+ S3", img: "/cards/sansend.jpg", rot: -9, targetY: 20, offsetFromCenter: -2, z: "z-10" },
+  { name: "SAYN", tag: "ANDROID IME", img: "/cards/sayn.jpg", rot: -4, targetY: 8, offsetFromCenter: -1, z: "z-20" },
+  { name: "MAAZ", tag: "PORTRAIT", img: "/portrait.png", rot: 0, targetY: -8, offsetFromCenter: 0, z: "z-30" },
+  { name: "SENTINEL", tag: "5-AGENT AI", img: "/cards/sentinel.jpg", rot: 4, targetY: 8, offsetFromCenter: 1, z: "z-20" },
+  { name: "ZWAPY", tag: "GEMINI AI", img: "/cards/zwapy.jpg", rot: 9, targetY: 20, offsetFromCenter: 2, z: "z-10" },
+  { name: "GRUB 3D", tag: "THREE.JS", img: "/cards/grub3d.jpg", rot: 14, targetY: 40, offsetFromCenter: 3, z: "z-0" },
 ];
 
+function AnimatedFanCard({
+  card,
+  scrollProgress,
+}: {
+  card: FanCardData;
+  scrollProgress: MotionValue<number>;
+}) {
+  // Start stacked as a single deck behind center card, then fan out on scroll
+  const x = useTransform(scrollProgress, (v) => {
+    const mobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const step = mobile ? 72 : 148;
+    const startX = -card.offsetFromCenter * step;
+    const t = Math.min(1, Math.max(0, v));
+    return startX * (1 - t);
+  });
+
+  const rotate = useTransform(scrollProgress, [0, 1], [0, card.rot]);
+  const y = useTransform(scrollProgress, [0, 1], [0, card.targetY]);
+
+  return (
+    <motion.a
+      href="/hall-of-fame"
+      onClick={(e) => {
+        e.preventDefault();
+        navigateTo("/hall-of-fame");
+      }}
+      style={{ x, y, rotate }}
+      whileHover={{ y: card.targetY - 24, zIndex: 40 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      className={`group relative w-28 sm:w-44 md:w-52 h-44 sm:h-72 md:h-80 rounded-2xl shadow-2xl overflow-hidden p-3.5 sm:p-5 flex flex-col justify-between bg-[#1A0A0E] text-[#F5EFE6] border border-[#E2C799]/20 cursor-pointer ${card.z}`}
+    >
+      <img
+        src={card.img}
+        alt={card.name}
+        className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/90 via-[#1A0A0E]/15 to-[#1A0A0E]/40" />
+      <span className="relative z-10 font-mono text-[8px] sm:text-[10px] uppercase tracking-widest text-[#E2C799]">
+        {card.tag}
+      </span>
+      <span className="relative z-10 font-display text-sm sm:text-2xl font-bold uppercase tracking-tight text-[#F5EFE6]">
+        {card.name}
+      </span>
+    </motion.a>
+  );
+}
+
 export function FooterSection({ onOpenResume }: FooterSectionProps) {
+  const arcRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: arcRef,
+    offset: ["start end", "center center"],
+  });
+
   return (
     <footer
       id="connect"
@@ -32,33 +97,15 @@ export function FooterSection({ onOpenResume }: FooterSectionProps) {
         </h2>
       </div>
 
-      {/* Large Fanned-Out Card Arc */}
-      <div className="max-w-6xl mx-auto px-4 pt-4 pb-16">
+      {/* Scroll-Triggered Fanning Card Deck */}
+      <div ref={arcRef} className="max-w-6xl mx-auto px-4 pt-4 pb-16">
         <div className="flex items-center justify-center -space-x-10 sm:-space-x-8 overflow-visible py-8">
           {FAN_CARDS.map((card) => (
-            <a
+            <AnimatedFanCard
               key={card.name}
-              href="/hall-of-fame"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo("/hall-of-fame");
-              }}
-              style={{ transform: `rotate(${card.rot})` }}
-              className={`group relative w-28 sm:w-44 md:w-52 h-44 sm:h-72 md:h-80 rounded-2xl shadow-2xl overflow-hidden p-3.5 sm:p-5 flex flex-col justify-between bg-[#1A0A0E] text-[#F5EFE6] border border-[#E2C799]/20 transition-transform duration-300 hover:-translate-y-6 hover:z-40 ${card.y} ${card.z}`}
-            >
-              <img
-                src={card.img}
-                alt={card.name}
-                className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/90 via-[#1A0A0E]/15 to-[#1A0A0E]/40" />
-              <span className="relative z-10 font-mono text-[8px] sm:text-[10px] uppercase tracking-widest text-[#E2C799]">
-                {card.tag}
-              </span>
-              <span className="relative z-10 font-display text-sm sm:text-2xl font-bold uppercase tracking-tight text-[#F5EFE6]">
-                {card.name}
-              </span>
-            </a>
+              card={card}
+              scrollProgress={scrollYProgress}
+            />
           ))}
         </div>
 
