@@ -263,16 +263,6 @@ export const PADDOCK_PROJECTS: PaddockProject[] = [
     liveUrl: "https://examlab-alq.pages.dev",
     status: "LIVE",
   },
-  {
-    id: "jla",
-    name: "JLA-1955",
-    subtitle: "Association Member Portal",
-    category: "Client Work",
-    description:
-      "Official member portal for the Jamauth-e-Lababeen Association (est. 1955) with authentication and member management.",
-    stack: ["React", "TypeScript", "Supabase", "Firebase"],
-    status: "PRIVATE",
-  },
 ];
 
 export const SKILL_GROUPS = [
@@ -294,7 +284,7 @@ export const SKILL_GROUPS = [
       { name: "FastAPI", projects: ["ReviewGuard"] },
       { name: "PostgreSQL / Flyway", projects: ["Sansend", "AIGENTRA"] },
       { name: "Redis", projects: ["Sansend"] },
-      { name: "Supabase (RLS/Realtime)", projects: ["SAYN", "Zwapy", "TurfOut", "JLA-1955"] },
+      { name: "Supabase (RLS/Realtime)", projects: ["SAYN", "Zwapy", "TurfOut"] },
     ],
   },
   {
