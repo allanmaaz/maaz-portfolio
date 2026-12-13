@@ -52,6 +52,9 @@ export function FluidPortraitReveal({
     let rafId = 0;
     let time = 0;
     let autoPhase = 0;
+    const mountTime = performance.now();
+    // Wait ~2s after the 1.25s IntroLoader clears before starting ambient reveal
+    const AUTO_START_DELAY_MS = 3500;
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -90,7 +93,11 @@ export function FluidPortraitReveal({
 
       // Autonomous multi-point wandering reveal when user is not actively hovering
       const now = performance.now();
-      if (!lockedRef.current && now - lastHoverTimeRef.current > 900) {
+      if (
+        !lockedRef.current &&
+        now - mountTime > AUTO_START_DELAY_MS &&
+        now - lastHoverTimeRef.current > 900
+      ) {
         const rect = container.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
           const emitters = [
