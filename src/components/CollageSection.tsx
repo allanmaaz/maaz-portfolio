@@ -1,0 +1,150 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { TopographyBg } from "./TopographyBg";
+
+export function CollageSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const slowY = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const fastY = useTransform(scrollYProgress, [0, 1], [80, -80]);
+
+  return (
+    <section
+      id="collage"
+      ref={sectionRef}
+      className="relative w-full overflow-hidden py-24 sm:py-36 px-5 sm:px-10"
+      style={{
+        background:
+          "linear-gradient(180deg, #4A101D 0%, #6D2937 32%, #B58E88 62%, #EAE0D2 82%, #F5EFE6 100%)",
+      }}
+    >
+      <TopographyBg variant="dark" className="opacity-60" />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto space-y-20 sm:space-y-28">
+        {/* Row 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <motion.div style={{ y: slowY }} className="md:col-span-5 md:col-start-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/75 mb-2">
+              JAVA &amp; MULTITHREADING, 2024
+            </p>
+            <div className="aspect-[4/3] bg-[#310A13] border border-[#E2C799]/20 p-6 flex flex-col justify-between shadow-xl">
+              <div className="flex items-center justify-between font-mono text-[10px] text-[#E2C799]">
+                <span>CHAPTER 01 // IGNITION</span>
+                <span>CONCURRENCY</span>
+              </div>
+              <div className="space-y-1">
+                <p className="font-display text-3xl uppercase text-[#F5EFE6]">
+                  THREADS &amp; DSA
+                </p>
+                <p className="text-xs text-[#F5EFE6]/70 leading-relaxed">
+                  Built rock-solid Java memory models, concurrent thread pools, and systematic LeetCode problem solving.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="md:col-span-4 md:col-start-9 space-y-3 text-[#F5EFE6]">
+            <p className="font-serif text-2xl sm:text-3xl leading-snug">
+              It doesn&apos;t matter <strong className="font-semibold text-[#E2C799]">where</strong> you start,
+              it&apos;s <strong className="font-semibold text-[#E2C799]">how</strong> you progress from there.
+            </p>
+          </div>
+        </div>
+
+        {/* Row 2 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <motion.div style={{ y: fastY }} className="md:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/80 mb-2">
+              SANKY&apos;S &amp; GRUB MONKEYS, 2025
+            </p>
+            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+                CLIENT PRODUCTION
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">3D &amp; WEB</p>
+                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                  Shipped real-world restaurant &amp; campus portals on Vercel, Netlify &amp; Cloudflare.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Hero Centerpiece Card */}
+          <motion.div style={{ y: slowY }} className="md:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/85 mb-2">
+              AIGENTRA, 2026
+            </p>
+            <div className="aspect-[16/11] bg-[#1A0A0E] border border-[#E2C799]/40 p-7 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+              <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#6B1829]/40 blur-2xl pointer-events-none" />
+              <div className="flex items-center justify-between font-mono text-[11px] text-[#E2C799]">
+                <span>01 // DETERMINISTIC AUTHORITY</span>
+                <span className="px-2 py-0.5 bg-[#6B1829] text-[#F5EFE6] font-bold">
+                  308 TESTS GREEN
+                </span>
+              </div>
+              <div>
+                <h3 className="font-display text-4xl sm:text-5xl font-bold uppercase text-[#F5EFE6] tracking-tight">
+                  THE AI PROPOSES.
+                  <br />
+                  <span className="text-[#E2C799]">AIGENTRA AUTHORIZES.</span>
+                </h3>
+                <p className="text-sm text-[#F5EFE6]/75 mt-3 max-w-md">
+                  Zero LLM payment tools. Ed25519 JWS cryptographic receipts &amp; RFC 8785 canonicalization.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div style={{ y: fastY }} className="md:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#240A10]/75 md:text-[#F5EFE6]/80 mb-2">
+              SANSEND, 2026
+            </p>
+            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+                50GB+ MULTIPART
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">S3 + REDIS</p>
+                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                  Spring Boot 3.2 &amp; Java 21 chunked transfer engine.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Row 3 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6">
+          <div className="md:col-span-5 md:col-start-2 space-y-3 text-[#240A10]">
+            <p className="font-serif text-2xl sm:text-3xl leading-snug">
+              Since writing my first concurrent Java threads, I&apos;ve worked{" "}
+              <strong className="font-semibold text-[#6B1829]">tirelessly</strong> to ship systems that hold up in production.
+            </p>
+          </div>
+
+          <motion.div style={{ y: slowY }} className="md:col-span-4 md:col-start-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B1829] mb-2">
+              SAYN &amp; SENTINELFLOW, 2026
+            </p>
+            <div className="aspect-[4/3] bg-[#EBE1D3] border border-[#6B1829]/20 p-6 flex flex-col justify-between text-[#240A10] shadow-lg">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B1829]">
+                ANDROID IME &amp; 5-AGENT SWARM
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">EDGE &amp; AUTONOMY</p>
+                <p className="text-xs text-[#240A10]/75 mt-1">
+                  Kotlin system overlay, Cloudflare Workers AI gateway, and Fetch.ai uAgents security swarm.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg-beige: #f5efe6;
+  --bg-sand: #ebe1d3;
+  --bg-maroon: #4a101d;
+  --bg-espresso: #1a0a0e;
+  --bg-card-dark: #251117;
+  --accent-maroon: #6b1829;
+  --accent-crimson: #9e2a42;
+  --accent-champagne: #e2c799;
+  --text-dark: #240a10;
+  --text-light: #f5efe6;
+}
+
+@theme inline {
+  --color-background: var(--bg-beige);
+  --color-foreground: var(--text-dark);
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Oswald", "Arial Narrow", "Impact", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Signature chamfered card geometry */
+.notched-card {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    0 100%
+  );
+}
+
+.notched-card-sm {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%
+  );
+}
+
+/* Accessible native modal dialog rules */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(26, 10, 14, 0.8);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Smooth marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll 38s linear infinite reverse;
+}
+
+.animate-marquee-slow[data-paused="true"],
+.animate-marquee-reverse[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient breathing for hero portrait */
+@keyframes portrait-breathe {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.018) translateY(-4px);
+  }
+}
+
+.animate-portrait-breathe {
+  animation: portrait-breathe 6s ease-in-out infinite;
+}
+
+.animate-portrait-breathe[data-paused="true"] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-reverse,
+  .animate-portrait-breathe {
+    animation: none !important;
+  }
+}
