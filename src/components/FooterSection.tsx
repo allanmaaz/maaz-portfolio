@@ -97,7 +97,7 @@ export function FooterSection() {
             </div>
 
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#F5EFE6]/55">
-              &copy; 2026 ALLANMAAZ &bull; BUILT WITH REACT
+              &copy; 2024&ndash;2026 ALLANMAAZ &bull; SINCE 2024
             </p>
           </div>
         </div>
