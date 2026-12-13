@@ -24,7 +24,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
   const [centerHidden, setCenterHidden] = useState(false);
 
   const { scrollY } = useScroll();
-  const centerColor = useTransform(scrollY, [0, 140], ["#C8AD88", "#6B1829"]);
+  const centerColor = useTransform(scrollY, [0, 140], ["#6B1829", "#4A101D"]);
   const centerOpacity = useTransform(scrollY, [0, 160, 300], [1, 1, 0]);
   const centerY = useTransform(scrollY, [0, 300], [0, -14]);
   const centerScale = useTransform(scrollY, [0, 140, 300], [1, 1.08, 0.82]);
@@ -105,7 +105,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               centerHidden ? "pointer-events-none" : "pointer-events-auto"
             }`}
           >
-            <MonogramLogo className="w-7 h-7" color="currentColor" accentColor="currentColor" />
+            <MonogramLogo className="w-7 h-7" color="currentColor" accentColor="#240A10" />
           </motion.a>
 
           <div className="pointer-events-auto flex items-center gap-2.5">
