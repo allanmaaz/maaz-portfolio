@@ -8,50 +8,63 @@ const PRELOAD_ASSETS = [
   "/portrait.png",
 ];
 
+const MIN_DISPLAY_MS = 2500;
+
 export function IntroLoader() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     let loadedCount = 0;
+    let assetsReady = false;
+    let minTimeReady = false;
     let cancelled = false;
 
-    const finish = () => {
-      if (cancelled) return;
+    const tryFinish = () => {
+      if (cancelled || !assetsReady || !minTimeReady) return;
       setProgress(100);
       setTimeout(() => {
         if (!cancelled) setVisible(false);
-      }, 320);
+      }, 280);
     };
 
-    const tickProgress = () => {
+    const tickAsset = () => {
       loadedCount += 1;
       if (cancelled) return;
-      const pct = Math.min(95, Math.round((loadedCount / PRELOAD_ASSETS.length) * 90));
-      setProgress((prev) => Math.max(prev, pct));
       if (loadedCount >= PRELOAD_ASSETS.length) {
-        finish();
+        assetsReady = true;
+        tryFinish();
       }
     };
 
     PRELOAD_ASSETS.forEach((src) => {
       const img = new Image();
-      img.onload = tickProgress;
-      img.onerror = tickProgress;
+      img.onload = tickAsset;
+      img.onerror = tickAsset;
       img.src = src;
     });
 
-    // Smooth visual progress floor & safety timeout
+    // Smoothly advance percentage over ~2.5s
     const timer = setInterval(() => {
-      setProgress((prev) => (prev < 88 ? prev + 6 : prev));
-    }, 80);
+      setProgress((prev) => (prev < 96 ? Math.min(96, prev + 2) : prev));
+    }, 52);
 
-    const maxTimeout = setTimeout(finish, 1800);
+    const minTimer = setTimeout(() => {
+      minTimeReady = true;
+      tryFinish();
+    }, MIN_DISPLAY_MS);
+
+    const safetyTimeout = setTimeout(() => {
+      assetsReady = true;
+      minTimeReady = true;
+      tryFinish();
+    }, 3500);
 
     return () => {
       cancelled = true;
       clearInterval(timer);
-      clearTimeout(maxTimeout);
+      clearTimeout(minTimer);
+      clearTimeout(safetyTimeout);
     };
   }, []);
 
@@ -91,7 +104,7 @@ export function IntroLoader() {
                 className="h-full bg-gradient-to-r from-[#6B1829] to-[#E2C799]"
                 initial={{ width: "0%" }}
                 animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.12 }}
               />
             </div>
           </div>
