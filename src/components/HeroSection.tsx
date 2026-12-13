@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Hand } from "lucide-react";
 import { TopographyBg } from "./TopographyBg";
@@ -9,15 +9,6 @@ export function HeroSection() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
   const [cartoonLocked, setCartoonLocked] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -27,17 +18,23 @@ export function HeroSection() {
   // Hero UI fades out as the full-bleed frame begins shrinking
   const heroUiOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
-  // Pure numeric GPU scale: 1 -> 0.68 on mobile (with 1:1 crop) or 0.42 on desktop
-  const frameScale = useTransform(scrollYProgress, [0.04, 0.52], [1, isMobile ? 0.68 : 0.42]);
+  // Dynamic per-frame scale & mobile-only 1:1 square crop
+  const frameScale = useTransform(scrollYProgress, (v) => {
+    const mobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const target = mobile ? 0.68 : 0.42;
+    const t = Math.min(1, Math.max(0, (v - 0.04) / 0.48));
+    return 1 + (target - 1) * t;
+  });
 
-  // On mobile only, crop top & bottom evenly so the shrunk box becomes a clean 1:1 square
-  const frameClip = useTransform(
-    scrollYProgress,
-    [0.04, 0.52],
-    isMobile
-      ? ["inset(0% 0% 0% 0%)", "inset(27% 0% 27% 0%)"]
-      : ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"],
-  );
+  const frameClip = useTransform(scrollYProgress, (v) => {
+    if (typeof window === "undefined" || window.innerWidth >= 640) {
+      return "inset(0% 0% 0% 0%)";
+    }
+    const t = Math.min(1, Math.max(0, (v - 0.04) / 0.48));
+    const top = (t * 26).toFixed(2);
+    const bottom = (t * 28).toFixed(2);
+    return `inset(${top}% 0% ${bottom}% 0%)`;
+  });
 
   // Subtle dark-maroon duotone tint over the shrunk beige frame so signature pops
   const frameTintOpacity = useTransform(scrollYProgress, [0.3, 0.55], [0, 0.45]);
@@ -80,7 +77,7 @@ export function HeroSection() {
 
         <motion.div
           style={{ opacity: manifestoOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-[16%] sm:inset-0 z-10 flex flex-col justify-center overflow-hidden select-none"
+          className="pointer-events-none absolute inset-x-0 bottom-[11%] sm:inset-0 z-10 flex flex-col justify-center overflow-hidden select-none"
         >
           <div className="animate-marquee-slow flex whitespace-nowrap">
             <span className="font-serif text-5xl sm:text-7xl md:text-8xl tracking-tight text-[#E2C799] pr-8">
