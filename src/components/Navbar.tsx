@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
-import { FileText, X, ArrowUpRight } from "lucide-react";
+import { Lock, X, ArrowUpRight } from "lucide-react";
 import { MonogramLogo } from "./SignatureSvg";
+
+interface NavbarProps {
+  onOpenResume: () => void;
+}
 
 const NAV_LINKS = [
   { label: "01 // HOME", href: "#hero" },
@@ -12,7 +16,7 @@ const NAV_LINKS = [
   { label: "07 // CONNECT", href: "#connect" },
 ];
 
-export function Navbar() {
+export function Navbar({ onOpenResume }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDarkHeader, setIsDarkHeader] = useState(false);
 
@@ -61,15 +65,14 @@ export function Navbar() {
             </span>
           </a>
 
-          <a
-            href="/Mohammed_Maaz_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sm:hidden pointer-events-auto inline-flex items-center gap-2 bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] font-display font-bold text-xs tracking-[0.08em] uppercase px-3.5 py-2.5 rounded-lg transition-transform active:scale-95 shadow-sm"
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="sm:hidden pointer-events-auto inline-flex items-center gap-2 bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] font-display font-bold text-xs tracking-[0.08em] uppercase px-3.5 py-2.5 rounded-lg transition-transform active:scale-95 shadow-sm cursor-pointer"
           >
-            <FileText className="w-3.5 h-3.5 text-[#E2C799]" />
+            <Lock className="w-3.5 h-3.5 text-[#E2C799]" />
             <span>Resume</span>
-          </a>
+          </button>
 
           <a
             href="#hero"
@@ -82,15 +85,14 @@ export function Navbar() {
           </a>
 
           <div className="pointer-events-auto flex items-center gap-2.5">
-            <a
-              href="/Mohammed_Maaz_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] font-display font-bold text-xs tracking-[0.08em] uppercase px-4 py-2.5 rounded-lg transition-transform active:scale-95 shadow-sm"
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="hidden sm:inline-flex items-center gap-2 bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] font-display font-bold text-xs tracking-[0.08em] uppercase px-4 py-2.5 rounded-lg transition-transform active:scale-95 shadow-sm cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-[#E2C799]" />
+              <Lock className="w-3.5 h-3.5 text-[#E2C799]" />
               <span>Resume</span>
-            </a>
+            </button>
 
             <button
               type="button"

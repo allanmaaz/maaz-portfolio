@@ -1,3 +1,7 @@
+interface FooterSectionProps {
+  onOpenResume: () => void;
+}
+
 const FAN_CARDS = [
   { name: "AIGENTRA", tag: "308 TESTS", img: "/cards/aigentra.jpg", rot: "-12deg", y: "translate-y-6" },
   { name: "SANSEND", tag: "50GB+ S3", img: "/cards/sansend.jpg", rot: "-7deg", y: "translate-y-2" },
@@ -8,7 +12,7 @@ const FAN_CARDS = [
   { name: "GRUB 3D", tag: "THREE.JS", img: "/cards/grub3d.jpg", rot: "12deg", y: "translate-y-6" },
 ];
 
-export function FooterSection() {
+export function FooterSection({ onOpenResume }: FooterSectionProps) {
   return (
     <footer
       id="connect"
@@ -68,14 +72,13 @@ export function FooterSection() {
             >
               Email
             </a>
-            <a
-              href="/Mohammed_Maaz_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#6B1829] transition-colors"
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="hover:text-[#6B1829] transition-colors uppercase cursor-pointer"
             >
               Resume
-            </a>
+            </button>
           </div>
         </div>
       </div>

@@ -8,14 +8,16 @@ import { TrackSplitSection } from "@/components/TrackSplitSection";
 import { HallOfFameSection } from "@/components/HallOfFameSection";
 import { StackSection } from "@/components/StackSection";
 import { FooterSection } from "@/components/FooterSection";
+import { ResumePinModal } from "@/components/ResumePinModal";
 import type { ProjectCategory } from "@/data/portfolio";
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [resumePinOpen, setResumePinOpen] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
-      <Navbar />
+      <Navbar onOpenResume={() => setResumePinOpen(true)} />
       <main>
         <HeroSection />
         <ManifestoSection />
@@ -27,7 +29,11 @@ export default function App() {
         />
         <StackSection />
       </main>
-      <FooterSection />
+      <FooterSection onOpenResume={() => setResumePinOpen(true)} />
+      <ResumePinModal
+        open={resumePinOpen}
+        onClose={() => setResumePinOpen(false)}
+      />
     </MotionConfig>
   );
 }
