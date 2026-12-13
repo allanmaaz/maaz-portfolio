@@ -88,27 +88,45 @@ export function FluidPortraitReveal({
       const ch = canvas.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Autonomous ambient wandering reveal when user is not actively hovering
+      // Autonomous multi-point wandering reveal when user is not actively hovering
       const now = performance.now();
       if (!lockedRef.current && now - lastHoverTimeRef.current > 900) {
         const rect = container.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0 && Math.random() < 0.45) {
-          // Wander smoothly over the face & upper hoodie region
-          const ax =
-            rect.width * (0.5 + 0.17 * Math.sin(autoPhase * 1.15) * Math.cos(autoPhase * 0.43));
-          const ay =
-            rect.height * (0.38 + 0.18 * Math.sin(autoPhase * 0.87 + 1.1));
-          blobsRef.current.push({
-            x: ax + (Math.random() - 0.5) * 14,
-            y: ay + (Math.random() - 0.5) * 14,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
-            radius: 44 + Math.random() * 24,
-            life: 1.0,
-            wobbleSeed: Math.random() * Math.PI * 2,
-          });
-          if (blobsRef.current.length > 90) {
-            blobsRef.current.splice(0, blobsRef.current.length - 90);
+        if (rect.width > 0 && rect.height > 0) {
+          const emitters = [
+            {
+              x: rect.width * (0.48 + 0.16 * Math.sin(autoPhase * 1.15) * Math.cos(autoPhase * 0.43)),
+              y: rect.height * (0.34 + 0.14 * Math.sin(autoPhase * 0.87 + 1.1)),
+              r: 40,
+            },
+            {
+              x: rect.width * (0.52 + 0.18 * Math.cos(autoPhase * 0.92 + 2.3)),
+              y: rect.height * (0.48 + 0.15 * Math.sin(autoPhase * 1.24 + 3.4)),
+              r: 46,
+            },
+            {
+              x: rect.width * (0.5 + 0.2 * Math.sin(autoPhase * 0.78 + 4.7)),
+              y: rect.height * (0.66 + 0.14 * Math.cos(autoPhase * 1.05 + 0.8)),
+              r: 50,
+            },
+          ];
+
+          for (const em of emitters) {
+            if (Math.random() < 0.38) {
+              blobsRef.current.push({
+                x: em.x + (Math.random() - 0.5) * 14,
+                y: em.y + (Math.random() - 0.5) * 14,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: em.r + Math.random() * 20,
+                life: 1.0,
+                wobbleSeed: Math.random() * Math.PI * 2,
+              });
+            }
+          }
+
+          if (blobsRef.current.length > 140) {
+            blobsRef.current.splice(0, blobsRef.current.length - 140);
           }
         }
       }
