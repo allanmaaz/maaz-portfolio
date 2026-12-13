@@ -2,251 +2,146 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TopographyBg } from "./TopographyBg";
 
-interface CollageCard {
-  id: string;
-  label: string;
-  img: string;
-  href: string;
-  size: "sm" | "md" | "lg";
-  align: string;
-  monochrome?: boolean;
-}
-
-const COLLAGE_CARDS: CollageCard[] = [
-  {
-    id: "sansend",
-    label: "SANSEND, 2026",
-    img: "/projects/sansend.jpg",
-    href: "https://sansend.vercel.app",
-    size: "md",
-    align: "self-start mt-16",
-  },
-  {
-    id: "hash",
-    label: "CONSENSUS, 2026",
-    img: "/projects/hash.jpg",
-    href: "https://hash.allanmaazimdad.workers.dev",
-    size: "sm",
-    align: "self-end mb-14",
-    monochrome: true,
-  },
-  {
-    id: "sayn",
-    label: "SAYN, 2026",
-    img: "/projects/sayn.jpg",
-    href: "https://sayn.pages.dev",
-    size: "lg",
-    align: "self-center mt-8",
-  },
-  {
-    id: "turfout",
-    label: "TURFOUT, 2026",
-    img: "/projects/turfout.jpg",
-    href: "https://turfout.pages.dev",
-    size: "sm",
-    align: "self-start mt-12",
-    monochrome: true,
-  },
-  {
-    id: "blud",
-    label: "BLUD, 2025",
-    img: "/projects/blud.jpg",
-    href: "https://blud-sage.vercel.app",
-    size: "md",
-    align: "self-end mb-10",
-  },
-  {
-    id: "bankitis",
-    label: "BANKITIS, 2026",
-    img: "/projects/bankitis.jpg",
-    href: "https://bankitis.pages.dev",
-    size: "sm",
-    align: "self-start mt-20",
-    monochrome: true,
-  },
-  {
-    id: "sankys",
-    label: "SANKY'S, 2025",
-    img: "/projects/sankys.jpg",
-    href: "https://sankys.vercel.app",
-    size: "lg",
-    align: "self-center",
-  },
-  {
-    id: "reviewguard",
-    label: "REVIEWGUARD, 2026",
-    img: "/projects/reviewguard.jpg",
-    href: "https://thetruemava.pages.dev/",
-    size: "sm",
-    align: "self-end mb-16",
-    monochrome: true,
-  },
-  {
-    id: "grubmonkeys",
-    label: "GRUB MONKEYS 3D, 2025",
-    img: "/projects/grubmonkeys.jpg",
-    href: "https://grubmonkeys.netlify.app/",
-    size: "md",
-    align: "self-start mt-14",
-  },
-];
-
-const SIZE_CLASSES: Record<CollageCard["size"], string> = {
-  sm: "w-56 lg:w-64 aspect-[4/3]",
-  md: "w-72 lg:w-80 aspect-[4/3]",
-  lg: "w-[380px] lg:w-[480px] aspect-[4/3]",
-};
-
 export function CollageSection() {
-  const desktopStageRef = useRef<HTMLDivElement>(null);
-
+  const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
-    target: desktopStageRef,
-    offset: ["start start", "end end"],
+    target: sectionRef,
+    offset: ["start end", "end start"],
   });
 
-  // Smooth horizontal glide from right side across the viewport
-  const trackX = useTransform(scrollYProgress, [0, 1], ["12%", "-64%"]);
-
-  // Smooth Maroon (#4A101D) -> Dusty Rose (#8A5459) -> Warm Beige (#F5EFE6) background shift
-  const bgColor = useTransform(
-    scrollYProgress,
-    [0, 0.45, 0.78, 1],
-    ["#4A101D", "#783E46", "#D9C7BA", "#F5EFE6"],
-  );
-
-  const quoteColor = useTransform(scrollYProgress, [0.45, 0.78], ["#F5EFE6", "#240A10"]);
+  const slowY = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const fastY = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   return (
-    <section id="collage" className="relative w-full">
-      {/* Desktop Sticky Horizontal-Gliding Collage (Screenshots 2 & 3) */}
-      <div ref={desktopStageRef} className="hidden md:block relative h-[300vh]">
-        <motion.div
-          style={{ backgroundColor: bgColor }}
-          className="sticky top-0 h-screen w-full overflow-hidden flex items-center"
-        >
-          <TopographyBg variant="dark" className="opacity-45" />
+    <section
+      id="collage"
+      ref={sectionRef}
+      className="relative w-full overflow-hidden py-24 sm:py-36 px-5 sm:px-10"
+      style={{
+        background:
+          "linear-gradient(180deg, #4A101D 0%, #6D2937 32%, #B58E88 62%, #EAE0D2 82%, #F5EFE6 100%)",
+      }}
+    >
+      <TopographyBg variant="dark" className="opacity-60" />
 
-          {/* Floating Editorial Quote Top-Center */}
-          <motion.div
-            style={{ color: quoteColor }}
-            className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-10 max-w-md text-left px-6"
-          >
-            <p className="font-serif text-2xl lg:text-3xl leading-snug">
-              It doesn&apos;t matter <strong className="font-semibold">where</strong> you start,
-              it&apos;s <strong className="font-semibold">how</strong> you progress from there.
+      <div className="relative z-10 max-w-[1320px] mx-auto space-y-20 sm:space-y-28">
+        {/* Row 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <motion.div style={{ y: slowY }} className="md:col-span-5 md:col-start-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/75 mb-2">
+              JAVA &amp; MULTITHREADING, 2024
             </p>
-          </motion.div>
-
-          {/* Horizontal Gliding Track */}
-          <motion.div
-            style={{ x: trackX }}
-            className="relative z-20 flex items-center gap-20 lg:gap-28 px-12 h-[72vh] w-max"
-          >
-            {COLLAGE_CARDS.slice(0, 5).map((card) => (
-              <a
-                key={card.id}
-                href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group shrink-0 ${card.align}`}
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E2C799] mb-2 drop-shadow-sm">
-                  {card.label}
+            <div className="aspect-[4/3] bg-[#310A13] border border-[#E2C799]/20 p-6 flex flex-col justify-between shadow-xl">
+              <div className="flex items-center justify-between font-mono text-[10px] text-[#E2C799]">
+                <span>CHAPTER 01 // IGNITION</span>
+                <span>CONCURRENCY</span>
+              </div>
+              <div className="space-y-1">
+                <p className="font-display text-3xl uppercase text-[#F5EFE6]">
+                  THREADS &amp; DSA
                 </p>
-                <div
-                  className={`${SIZE_CLASSES[card.size]} overflow-hidden bg-[#1A0A0E] border border-[#F5EFE6]/20 group-hover:border-[#E2C799] shadow-2xl transition-all duration-300 group-hover:-translate-y-2`}
-                >
-                  <img
-                    src={card.img}
-                    alt={card.label}
-                    className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
-                      card.monochrome ? "grayscale contrast-110 group-hover:grayscale-0" : ""
-                    }`}
-                  />
-                </div>
-              </a>
-            ))}
-
-            {/* Mid-Track Serif Quote */}
-            <div className="shrink-0 w-80 self-end mb-20 px-4">
-              <p className="font-serif text-2xl text-[#240A10] leading-snug">
-                Since writing my first concurrent Java threads, I&apos;ve worked{" "}
-                <strong className="font-semibold text-[#6B1829]">tirelessly</strong> to ship
-                systems that hold up in production.
-              </p>
+                <p className="text-xs text-[#F5EFE6]/70 leading-relaxed">
+                  Built rock-solid Java memory models, concurrent thread pools, and systematic LeetCode problem solving.
+                </p>
+              </div>
             </div>
-
-            {COLLAGE_CARDS.slice(5).map((card) => (
-              <a
-                key={card.id}
-                href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group shrink-0 ${card.align}`}
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#240A10]/75 mb-2">
-                  {card.label}
-                </p>
-                <div
-                  className={`${SIZE_CLASSES[card.size]} overflow-hidden bg-[#1A0A0E] border border-[#240A10]/20 group-hover:border-[#6B1829] shadow-2xl transition-all duration-300 group-hover:-translate-y-2`}
-                >
-                  <img
-                    src={card.img}
-                    alt={card.label}
-                    className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
-                      card.monochrome ? "grayscale contrast-110 group-hover:grayscale-0" : ""
-                    }`}
-                  />
-                </div>
-              </a>
-            ))}
           </motion.div>
-        </motion.div>
-      </div>
 
-      {/* Mobile Staggered Slide-In from Right */}
-      <div
-        className="md:hidden relative w-full overflow-hidden py-20 px-5 space-y-12"
-        style={{
-          background:
-            "linear-gradient(180deg, #4A101D 0%, #783E46 40%, #D9C7BA 75%, #F5EFE6 100%)",
-        }}
-      >
-        <TopographyBg variant="dark" className="opacity-45" />
-
-        <div className="relative z-10 text-[#F5EFE6] px-1">
-          <p className="font-serif text-2xl leading-snug">
-            It doesn&apos;t matter <strong className="font-semibold text-[#E2C799]">where</strong> you start,
-            it&apos;s <strong className="font-semibold text-[#E2C799]">how</strong> you progress from there.
-          </p>
+          <div className="md:col-span-4 md:col-start-9 space-y-3 text-[#F5EFE6]">
+            <p className="font-serif text-2xl sm:text-3xl leading-snug">
+              It doesn&apos;t matter <strong className="font-semibold text-[#E2C799]">where</strong> you start,
+              it&apos;s <strong className="font-semibold text-[#E2C799]">how</strong> you progress from there.
+            </p>
+          </div>
         </div>
 
-        <div className="relative z-10 space-y-10">
-          {COLLAGE_CARDS.map((card, idx) => (
-            <motion.a
-              key={card.id}
-              href={card.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, x: 48 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className={`block ${idx % 2 === 0 ? "pr-6" : "pl-6"}`}
-            >
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E2C799] mb-1.5">
-                {card.label}
-              </p>
-              <div className="aspect-[16/10] overflow-hidden bg-[#1A0A0E] border border-[#F5EFE6]/20 shadow-xl">
-                <img
-                  src={card.img}
-                  alt={card.label}
-                  className="w-full h-full object-cover object-top"
-                />
+        {/* Row 2 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <motion.div style={{ y: fastY }} className="md:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/80 mb-2">
+              CLIENT PRODUCTION, 2025
+            </p>
+            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+                LIVE DEPLOYMENTS
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">3D &amp; WEB</p>
+                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                  Shipped real-world restaurant &amp; campus portals on Vercel, Netlify &amp; Cloudflare.
+                </p>
               </div>
-            </motion.a>
-          ))}
+            </div>
+          </motion.div>
+
+          <motion.div style={{ y: slowY }} className="md:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/85 mb-2">
+              AIGENTRA, 2026
+            </p>
+            <div className="aspect-[16/11] bg-[#1A0A0E] border border-[#E2C799]/40 p-7 sm:p-10 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+              <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#6B1829]/40 blur-2xl pointer-events-none" />
+              <div className="flex items-center justify-between font-mono text-[11px] text-[#E2C799]">
+                <span>01 // DETERMINISTIC AUTHORITY</span>
+                <span className="px-2 py-0.5 bg-[#6B1829] text-[#F5EFE6] font-bold">
+                  308 TESTS GREEN
+                </span>
+              </div>
+              <div>
+                <h3 className="font-display text-4xl sm:text-5xl font-bold uppercase text-[#F5EFE6] tracking-tight">
+                  THE AI PROPOSES.
+                  <br />
+                  <span className="text-[#E2C799]">AIGENTRA AUTHORIZES.</span>
+                </h3>
+                <p className="text-sm text-[#F5EFE6]/75 mt-3 max-w-md">
+                  Zero LLM payment tools. Ed25519 JWS cryptographic receipts &amp; RFC 8785 canonicalization.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div style={{ y: fastY }} className="md:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#240A10]/75 md:text-[#F5EFE6]/80 mb-2">
+              HACKATHONS, 2026
+            </p>
+            <div className="aspect-square bg-[#5A1826] border border-[#F5EFE6]/15 p-5 flex flex-col justify-between text-[#F5EFE6]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#E2C799]">
+                SIH &amp; FETCH-A-THON
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">18+ SHIPPED</p>
+                <p className="text-[11px] text-[#F5EFE6]/75 mt-1">
+                  Multi-agent security swarms &amp; distributed systems built under pressure.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Row 3 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6">
+          <div className="md:col-span-5 md:col-start-2 space-y-3 text-[#240A10]">
+            <p className="font-serif text-2xl sm:text-3xl leading-snug">
+              Since writing my first concurrent Java threads, I&apos;ve worked{" "}
+              <strong className="font-semibold text-[#6B1829]">tirelessly</strong> to ship systems that hold up in production.
+            </p>
+          </div>
+
+          <motion.div style={{ y: slowY }} className="md:col-span-4 md:col-start-8">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6B1829] mb-2">
+              SAYN &amp; SENTINELFLOW, 2026
+            </p>
+            <div className="aspect-[4/3] bg-[#EBE1D3] border border-[#6B1829]/20 p-6 flex flex-col justify-between text-[#240A10] shadow-lg">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B1829]">
+                ANDROID IME &amp; 5-AGENT SWARM
+              </span>
+              <div>
+                <p className="font-display text-2xl uppercase">EDGE &amp; AUTONOMY</p>
+                <p className="text-xs text-[#240A10]/75 mt-1">
+                  Kotlin system overlay, Cloudflare Workers AI gateway, and Fetch.ai uAgents security swarm.
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
