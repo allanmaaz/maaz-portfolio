@@ -125,7 +125,7 @@ export function HeroSection() {
                   : { x: tilt.x, y: tilt.y, rotateX: tilt.rx, rotateY: tilt.ry, scale: 1 }
               }
               transition={{ type: "spring", stiffness: 130, damping: 18 }}
-              className="relative w-[138vw] h-[78vh] sm:w-[94vh] sm:h-[94vh] max-w-none flex items-end justify-center animate-portrait-breathe"
+              className="relative w-[92vh] h-[92vh] sm:w-[94vh] sm:h-[94vh] max-w-none flex items-end justify-center animate-portrait-breathe"
             >
               <FluidPortraitReveal
                 baseSrc="/portrait-cutout.png"
