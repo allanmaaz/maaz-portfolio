@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Lock, X, ArrowUpRight } from "lucide-react";
 import { MonogramLogo } from "./SignatureSvg";
 import { navigateTo } from "@/lib/navigation";
@@ -20,10 +21,18 @@ const NAV_LINKS = [
 export function Navbar({ onOpenResume }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDarkHeader, setIsDarkHeader] = useState(false);
+  const [centerHidden, setCenterHidden] = useState(false);
+
+  const { scrollY } = useScroll();
+  const centerColor = useTransform(scrollY, [0, 140], ["#C8AD88", "#6B1829"]);
+  const centerOpacity = useTransform(scrollY, [0, 160, 300], [1, 1, 0]);
+  const centerY = useTransform(scrollY, [0, 300], [0, -14]);
+  const centerScale = useTransform(scrollY, [0, 140, 300], [1, 1.08, 0.82]);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
+      setCenterHidden(y > 290);
       const collage = document.getElementById("collage");
       const hof = document.getElementById("hall-of-fame");
       const stack = document.getElementById("stack");
@@ -79,19 +88,25 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             <span>Resume</span>
           </button>
 
-          <a
+          <motion.a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               navigateTo("/");
             }}
             aria-label="Mohammed Maaz Home"
-            className={`pointer-events-auto hidden sm:flex items-center justify-center transition-colors duration-300 ${
-              isDarkHeader ? "text-[#F5EFE6]" : "text-[#240A10]"
+            style={{
+              color: centerColor,
+              opacity: centerOpacity,
+              y: centerY,
+              scale: centerScale,
+            }}
+            className={`hidden sm:flex items-center justify-center ${
+              centerHidden ? "pointer-events-none" : "pointer-events-auto"
             }`}
           >
-            <MonogramLogo className="w-7 h-7" color="currentColor" />
-          </a>
+            <MonogramLogo className="w-7 h-7" color="currentColor" accentColor="currentColor" />
+          </motion.a>
 
           <div className="pointer-events-auto flex items-center gap-2.5">
             <button

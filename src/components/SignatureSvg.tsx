@@ -115,7 +115,15 @@ export function SignatureSvg({
   );
 }
 
-export function MonogramLogo({ className = "w-7 h-7", color = "currentColor" }: { className?: string; color?: string }) {
+export function MonogramLogo({
+  className = "w-7 h-7",
+  color = "currentColor",
+  accentColor = "#9E2A42",
+}: {
+  className?: string;
+  color?: string;
+  accentColor?: string;
+}) {
   return (
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
       <path
@@ -127,7 +135,7 @@ export function MonogramLogo({ className = "w-7 h-7", color = "currentColor" }: 
       />
       <path
         d="M27 15L34 9V31"
-        stroke="#9E2A42"
+        stroke={accentColor}
         strokeWidth="3.2"
         strokeLinecap="square"
         strokeLinejoin="miter"
