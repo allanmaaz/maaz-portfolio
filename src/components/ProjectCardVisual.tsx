@@ -32,8 +32,8 @@ export function ProjectCardVisual({ id }: ProjectCardVisualProps) {
           </span>
         </div>
 
-        {/* Full-Frame 16:10 Screenshot with Subtle Vignette & Hover Lift */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#1A0A0E]">
+        {/* Full-Frame 16:9 Screenshot with Subtle Vignette & Hover Lift */}
+        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#1A0A0E]">
           <img
             src={screenshot}
             alt={`${id} live preview`}
