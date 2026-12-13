@@ -15,6 +15,7 @@ interface TrailBlob {
   radius: number;
   life: number;
   wobbleSeed: number;
+  ambient: boolean;
 }
 
 export function FluidPortraitReveal({
@@ -53,7 +54,6 @@ export function FluidPortraitReveal({
     let time = 0;
     let autoPhase = 0;
     const mountTime = performance.now();
-    // Wait ~1.25s after the 1.25s IntroLoader clears before starting ambient reveal
     const AUTO_START_DELAY_MS = 2600;
 
     const resize = () => {
@@ -85,7 +85,7 @@ export function FluidPortraitReveal({
     };
 
     const render = () => {
-      time += 0.04;
+      time += 0.045;
       autoPhase += 0.022;
       const cw = canvas.width;
       const ch = canvas.height;
@@ -106,30 +106,31 @@ export function FluidPortraitReveal({
             {
               x: rect.width * (0.48 + 0.16 * Math.sin(autoPhase * 1.15) * Math.cos(autoPhase * 0.43)),
               y: rect.height * (0.34 + 0.14 * Math.sin(autoPhase * 0.87 + 1.1)),
-              r: 40,
+              r: 44,
             },
             {
               x: rect.width * (0.52 + 0.18 * Math.cos(autoPhase * 0.92 + 2.3)),
               y: rect.height * (0.48 + 0.15 * Math.sin(autoPhase * 1.24 + 3.4)),
-              r: 46,
+              r: 48,
             },
             {
               x: rect.width * (0.5 + 0.2 * Math.sin(autoPhase * 0.78 + 4.7)),
               y: rect.height * (0.66 + 0.14 * Math.cos(autoPhase * 1.05 + 0.8)),
-              r: 50,
+              r: 52,
             },
           ];
 
           for (const em of emitters) {
-            if (Math.random() < 0.38) {
+            if (Math.random() < 0.36) {
               blobsRef.current.push({
-                x: em.x + (Math.random() - 0.5) * 14,
-                y: em.y + (Math.random() - 0.5) * 14,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                radius: em.r + Math.random() * 20,
+                x: em.x + (Math.random() - 0.5) * 12,
+                y: em.y + (Math.random() - 0.5) * 12,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                radius: em.r + Math.random() * 18,
                 life: 1.0,
                 wobbleSeed: Math.random() * Math.PI * 2,
+                ambient: true,
               });
             }
           }
@@ -151,9 +152,9 @@ export function FluidPortraitReveal({
             const b = blobs[i];
             b.x += b.vx;
             b.y += b.vy;
-            b.vx *= 0.94;
-            b.vy *= 0.94;
-            b.life -= 0.013;
+            b.vx *= 0.92;
+            b.vy *= 0.92;
+            b.life -= b.ambient ? 0.013 : 0.016;
             if (b.life <= 0) {
               blobs.splice(i, 1);
             }
@@ -161,24 +162,41 @@ export function FluidPortraitReveal({
 
           if (blobs.length > 0) {
             maskCtx.clearRect(0, 0, cw, ch);
-            maskCtx.fillStyle = "#000000";
 
             for (const b of blobs) {
-              // Smooth bell-curve bloom in and melt out (zero sudden pop)
-              const bell = Math.sin(Math.min(1, Math.max(0, b.life)) * Math.PI);
-              const r = b.radius * dpr * (0.25 + 0.75 * bell);
               const px = b.x * dpr;
               const py = b.y * dpr;
 
-              maskCtx.globalAlpha = Math.min(1, bell * 1.25) * (autoRamp > 0 ? autoRamp : 1);
+              let r: number;
+              let alpha: number;
+
+              if (b.ambient) {
+                // Smooth bell-curve bloom in and melt out for ambient blobs
+                const bell = Math.sin(Math.min(1, Math.max(0, b.life)) * Math.PI);
+                r = b.radius * dpr * (0.3 + 0.7 * bell);
+                alpha = Math.min(1, bell * 1.25) * autoRamp;
+              } else {
+                // Instant, responsive reveal right under the user's cursor, then smooth dissolve
+                r = b.radius * dpr * (0.45 + 0.55 * b.life);
+                alpha = Math.min(1, b.life * 1.6);
+              }
+
+              if (alpha <= 0.01 || r <= 1) continue;
+
+              const grad = maskCtx.createRadialGradient(px, py, r * 0.35, px, py, r * 1.15);
+              grad.addColorStop(0, `rgba(0, 0, 0, ${alpha})`);
+              grad.addColorStop(0.7, `rgba(0, 0, 0, ${alpha * 0.85})`);
+              grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+              maskCtx.fillStyle = grad;
               maskCtx.beginPath();
               const steps = 16;
               for (let s = 0; s <= steps; s++) {
                 const angle = (s / steps) * Math.PI * 2;
                 const wobble =
                   1 +
-                  0.18 * Math.sin(angle * 3 + time + b.wobbleSeed) +
-                  0.1 * Math.cos(angle * 5 - time * 1.3 + b.wobbleSeed);
+                  0.14 * Math.sin(angle * 3 + time + b.wobbleSeed) +
+                  0.08 * Math.cos(angle * 5 - time * 1.2 + b.wobbleSeed);
                 const rx = px + Math.cos(angle) * r * wobble;
                 const ry = py + Math.sin(angle) * r * wobble;
                 if (s === 0) maskCtx.moveTo(rx, ry);
@@ -223,23 +241,24 @@ export function FluidPortraitReveal({
     lastPosRef.current = { x, y };
 
     const dist = Math.hypot(dx, dy);
-    const steps = Math.min(6, Math.max(1, Math.floor(dist / 14)));
+    const steps = Math.min(10, Math.max(1, Math.floor(dist / 7)));
 
     for (let i = 0; i < steps; i++) {
       const t = (i + 1) / steps;
       blobsRef.current.push({
-        x: (last ? last.x : x) + dx * t + (Math.random() - 0.5) * 10,
-        y: (last ? last.y : y) + dy * t + (Math.random() - 0.5) * 10,
-        vx: dx * 0.04 + (Math.random() - 0.5) * 0.6,
-        vy: dy * 0.04 + (Math.random() - 0.5) * 0.6,
-        radius: 56 + Math.random() * 28,
+        x: (last ? last.x : x) + dx * t,
+        y: (last ? last.y : y) + dy * t,
+        vx: dx * 0.03,
+        vy: dy * 0.03,
+        radius: 64 + Math.random() * 16,
         life: 1.0,
         wobbleSeed: Math.random() * Math.PI * 2,
+        ambient: false,
       });
     }
 
-    if (blobsRef.current.length > 90) {
-      blobsRef.current.splice(0, blobsRef.current.length - 90);
+    if (blobsRef.current.length > 150) {
+      blobsRef.current.splice(0, blobsRef.current.length - 150);
     }
   };
 
