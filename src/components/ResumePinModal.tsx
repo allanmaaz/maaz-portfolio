@@ -48,7 +48,7 @@ export function ResumePinModal({ open, onClose }: ResumePinModalProps) {
     if (digits.length === 4) {
       if (digits === REQUIRED_PIN) {
         setUnlocked(true);
-        window.open("/Mohammed_Maaz_Resume.pdf", "_blank", "noopener,noreferrer");
+        window.open("/Mohammed_Maaz_Resume.pdf?v=2", "_blank", "noopener,noreferrer");
       } else {
         setError(true);
         setTimeout(() => setPin(""), 420);
@@ -96,7 +96,7 @@ export function ResumePinModal({ open, onClose }: ResumePinModalProps) {
               PIN VERIFIED &bull; UNLOCKED
             </p>
             <a
-              href="/Mohammed_Maaz_Resume.pdf"
+              href="/Mohammed_Maaz_Resume.pdf?v=2"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleClose}
