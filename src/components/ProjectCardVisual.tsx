@@ -19,17 +19,32 @@ export function ProjectCardVisual({ id }: ProjectCardVisualProps) {
 
   if (screenshot) {
     return (
-      <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/15 overflow-hidden relative group-hover:border-[#E2C799]/55 transition-colors">
-        <img
-          src={screenshot}
-          alt={`${id} live preview`}
-          loading="lazy"
-          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/55 via-transparent to-transparent"
-        />
+      <div className="w-full rounded-lg bg-[#14070A] border border-[#F5EFE6]/15 overflow-hidden shadow-lg group-hover:border-[#E2C799]/60 transition-colors">
+        {/* Mini Editorial Window Chrome */}
+        <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#1D0B10] border-b border-[#F5EFE6]/10">
+          <div className="flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#9E2A42]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E2C799]/70" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F5EFE6]/25" />
+          </div>
+          <span className="font-mono text-[8px] uppercase tracking-widest text-[#F5EFE6]/45">
+            {id}.app
+          </span>
+        </div>
+
+        {/* Full-Frame 16:10 Screenshot with Subtle Vignette & Hover Lift */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#1A0A0E]">
+          <img
+            src={screenshot}
+            alt={`${id} live preview`}
+            loading="lazy"
+            className="w-full h-full object-cover object-top brightness-[0.94] contrast-[1.04] group-hover:brightness-100 group-hover:scale-[1.04] transition-all duration-500"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14070A]/60 via-transparent to-transparent shadow-[inset_0_0_24px_rgba(20,7,10,0.4)]"
+          />
+        </div>
       </div>
     );
   }
