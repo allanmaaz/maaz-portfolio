@@ -3,25 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 import {
   FLAGSHIP_PROJECTS,
   PADDOCK_PROJECTS,
-  type ProjectCategory,
 } from "@/data/portfolio";
 import { ProjectModal, type HallOfFameItem } from "./ProjectModal";
 import { ProjectCardVisual } from "./ProjectCardVisual";
 
-interface HallOfFameSectionProps {
-  activeCategory: ProjectCategory;
-  onSelectCategory: (cat: ProjectCategory) => void;
-}
-
-const CATEGORIES: ProjectCategory[] = [
-  "All",
-  "AI & Agents",
-  "Full-Stack & Systems",
-  "Fintech & Real-Time",
-  "Client Work",
-];
-
-function mapFlagshipCategory(cat: string): Exclude<ProjectCategory, "All"> {
+function mapFlagshipCategory(cat: string): string {
   if (cat.includes("AI") || cat.includes("Agent")) return "AI & Agents";
   if (cat.includes("WebSockets") || cat.includes("Fintech")) return "Fintech & Real-Time";
   return "Full-Stack & Systems";
@@ -55,16 +41,8 @@ const ALL_HOF_ITEMS: HallOfFameItem[] = [
   })),
 ];
 
-export function HallOfFameSection({
-  activeCategory,
-  onSelectCategory,
-}: HallOfFameSectionProps) {
+export function HallOfFameSection() {
   const [selectedProject, setSelectedProject] = useState<HallOfFameItem | null>(null);
-
-  const filtered =
-    activeCategory === "All"
-      ? ALL_HOF_ITEMS
-      : ALL_HOF_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
     <section
@@ -87,28 +65,8 @@ export function HallOfFameSection({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 py-8">
-          {CATEGORIES.map((cat) => {
-            const active = activeCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => onSelectCategory(cat)}
-                className={`font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 rounded-lg border transition-colors cursor-pointer ${
-                  active
-                    ? "bg-[#6B1829] text-[#F5EFE6] border-[#E2C799]/50 font-bold"
-                    : "bg-transparent text-[#F5EFE6]/70 border-[#F5EFE6]/15 hover:border-[#E2C799]/50"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:pb-16">
-          {filtered.map((item, idx) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-12 lg:pb-16">
+          {ALL_HOF_ITEMS.map((item, idx) => {
             const isStaggered = idx % 4 === 1 || idx % 4 === 3;
             return (
               <button

@@ -11,10 +11,8 @@ import { StackSection } from "@/components/StackSection";
 import { FooterSection } from "@/components/FooterSection";
 import { ResumePinModal } from "@/components/ResumePinModal";
 import { ROUTE_TO_SECTION } from "@/lib/navigation";
-import type { ProjectCategory } from "@/data/portfolio";
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [resumePinOpen, setResumePinOpen] = useState(false);
 
   // Sync initial path & browser back/forward buttons without # hashes
@@ -58,11 +56,8 @@ export default function App() {
         <HeroSection />
         <ManifestoSection />
         <CollageSection />
-        <TrackSplitSection onSelectTrack={setActiveCategory} />
-        <HallOfFameSection
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-        />
+        <TrackSplitSection />
+        <HallOfFameSection />
         <StackSection />
       </main>
       <FooterSection onOpenResume={() => setResumePinOpen(true)} />

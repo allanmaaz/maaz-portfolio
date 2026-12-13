@@ -1,15 +1,9 @@
 import { CornerDownRight } from "lucide-react";
 import { TopographyBg } from "./TopographyBg";
 import { navigateTo } from "@/lib/navigation";
-import type { ProjectCategory } from "@/data/portfolio";
 
-interface TrackSplitSectionProps {
-  onSelectTrack: (category: ProjectCategory) => void;
-}
-
-export function TrackSplitSection({ onSelectTrack }: TrackSplitSectionProps) {
-  const handleSelect = (category: ProjectCategory) => {
-    onSelectTrack(category);
+export function TrackSplitSection() {
+  const handleSelect = () => {
     navigateTo("/hall-of-fame");
   };
 
@@ -79,7 +73,7 @@ export function TrackSplitSection({ onSelectTrack }: TrackSplitSectionProps) {
 
           <button
             type="button"
-            onClick={() => handleSelect("AI & Agents")}
+            onClick={handleSelect}
             aria-label="Explore AI and Systems projects"
             className="mt-6 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
           >
@@ -104,7 +98,7 @@ export function TrackSplitSection({ onSelectTrack }: TrackSplitSectionProps) {
 
           <button
             type="button"
-            onClick={() => handleSelect("Client Work")}
+            onClick={handleSelect}
             aria-label="Explore Web and Client projects"
             className="mt-6 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#6B1829] hover:bg-[#53111F] text-[#F5EFE6] transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
           >
