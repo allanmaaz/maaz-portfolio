@@ -31,10 +31,20 @@ export function HeroSection() {
       return "inset(0% 0% 0% 0%)";
     }
     const t = Math.min(1, Math.max(0, (v - 0.04) / 0.48));
-    const top = (t * 22).toFixed(2);
-    const bottom = (t * 34).toFixed(2);
+    const top = (t * 17).toFixed(2);
+    const bottom = (t * 37).toFixed(2);
     return `inset(${top}% 0% ${bottom}% 0%)`;
   });
+
+  // Gently scale the portrait down inside the box on scroll so hair & head never clip
+  const innerPortraitScale = useTransform(scrollYProgress, (v) => {
+    const mobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const target = mobile ? 0.78 : 0.9;
+    const t = Math.min(1, Math.max(0, (v - 0.04) / 0.48));
+    return 1 + (target - 1) * t;
+  });
+
+  const innerPortraitY = useTransform(scrollYProgress, [0.04, 0.52], ["0%", "-12%"]);
 
   // Subtle dark-maroon duotone tint over the shrunk beige frame so signature pops
   const frameTintOpacity = useTransform(scrollYProgress, [0.3, 0.55], [0, 0.45]);
@@ -132,7 +142,10 @@ export function HeroSection() {
           </motion.svg>
 
           {/* Portrait Inside the Shrinking Frame */}
-          <div className="relative z-10 w-full flex items-end justify-center [perspective:1200px]">
+          <motion.div
+            style={{ scale: innerPortraitScale, y: innerPortraitY, transformOrigin: "50% 50%" }}
+            className="relative z-10 w-full flex items-end justify-center [perspective:1200px]"
+          >
             <motion.div
               animate={
                 cartoonLocked
@@ -149,7 +162,7 @@ export function HeroSection() {
                 locked={cartoonLocked}
               />
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Warm Maroon Duotone Overlay as Frame Settles */}
           <motion.div
