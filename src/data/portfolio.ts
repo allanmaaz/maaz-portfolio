@@ -125,6 +125,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Cloudflare Workers AI gateway (Gemini, OpenAI, Groq, Workers AI) + Supabase RLS",
     ],
     stack: ["Kotlin", "Flutter", "React", "TypeScript", "Cloudflare Workers", "Supabase"],
+    liveUrl: "https://sayn.pages.dev",
     githubUrl: "https://github.com/allanmaaz/sayn",
     badge: "MONOREPO // ANDROID + EDGE",
     visualType: "sayn",

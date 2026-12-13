@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X, ArrowUpRight, Code2, CheckCircle2 } from "lucide-react";
+import { PROJECT_SCREENSHOTS } from "./ProjectCardVisual";
 
 export interface HallOfFameItem {
   id: string;
@@ -80,6 +81,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X className="w-4 h-4" />
             </button>
           </div>
+
+          {PROJECT_SCREENSHOTS[project.id] && (
+            <div className="w-full aspect-[16/9] rounded-lg overflow-hidden border border-[#F5EFE6]/15 bg-[#1A0A0E]">
+              <img
+                src={PROJECT_SCREENSHOTS[project.id]}
+                alt={`${project.name} screenshot`}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          )}
 
           <p className="text-sm sm:text-base text-[#F5EFE6]/85 leading-relaxed">
             {project.description}

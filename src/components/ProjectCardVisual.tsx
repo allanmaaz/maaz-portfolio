@@ -2,7 +2,38 @@ interface ProjectCardVisualProps {
   id: string;
 }
 
+export const PROJECT_SCREENSHOTS: Record<string, string> = {
+  sansend: "/projects/sansend.jpg",
+  sayn: "/projects/sayn.jpg",
+  blud: "/projects/blud.jpg",
+  turfout: "/projects/turfout.jpg",
+  bankitis: "/projects/bankitis.jpg",
+  reviewguard: "/projects/reviewguard.jpg",
+  hash: "/projects/hash.jpg",
+  sankys: "/projects/sankys.jpg",
+  grubmonkeys: "/projects/grubmonkeys.jpg",
+};
+
 export function ProjectCardVisual({ id }: ProjectCardVisualProps) {
+  const screenshot = PROJECT_SCREENSHOTS[id];
+
+  if (screenshot) {
+    return (
+      <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/15 overflow-hidden relative group-hover:border-[#E2C799]/55 transition-colors">
+        <img
+          src={screenshot}
+          alt={`${id} live preview`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/55 via-transparent to-transparent"
+        />
+      </div>
+    );
+  }
+
   switch (id) {
     case "aigentra":
       return (
@@ -23,73 +54,6 @@ export function ProjectCardVisual({ id }: ProjectCardVisualProps) {
           </div>
           <div className="h-1.5 w-full bg-[#251117] rounded-full overflow-hidden">
             <div className="h-full w-full bg-gradient-to-r from-[#6B1829] to-[#E2C799]" />
-          </div>
-        </div>
-      );
-
-    case "sansend":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[9px] font-mono text-[#F5EFE6]/60">
-            <span>S3 MULTIPART</span>
-            <span className="text-[#E2C799]">50GB+</span>
-          </div>
-          <div className="grid grid-cols-6 gap-1.5 my-auto">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div
-                key={i}
-                className={`h-4 rounded-sm ${
-                  i < 9 ? "bg-[#6B1829]" : i === 9 ? "bg-[#E2C799]" : "bg-[#F5EFE6]/10"
-                }`}
-              />
-            ))}
-          </div>
-          <div className="flex items-center justify-between text-[9px] font-mono text-[#F5EFE6]/55">
-            <span>CHUNK 09/12</span>
-            <span>REDIS + JWT</span>
-          </div>
-        </div>
-      );
-
-    case "sayn":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[9px] font-mono text-[#E2C799]">ANDROID IME</span>
-            <span className="w-5 h-5 rounded-full bg-[#6B1829] border border-[#E2C799]/60 flex items-center justify-center text-[8px] font-bold text-[#F5EFE6]">
-              S
-            </span>
-          </div>
-          <div className="space-y-1.5 my-auto font-mono text-[9px]">
-            <div className="px-2 py-1 rounded bg-[#F5EFE6]/5 text-[#F5EFE6]/55 line-through">
-              &quot;send it fast pls&quot;
-            </div>
-            <div className="px-2 py-1 rounded bg-[#6B1829]/45 border border-[#E2C799]/30 text-[#F5EFE6]">
-              &quot;Please prioritize delivery.&quot;
-            </div>
-          </div>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/45">12 AI MODES // WORKERS</span>
-        </div>
-      );
-
-    case "blud":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[9px] font-mono">
-            <span className="inline-flex items-center gap-1 text-[#E2C799]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E2C799] animate-pulse" />
-              STOMP LIVE
-            </span>
-            <span className="text-[#F5EFE6]/45">CAMPUS</span>
-          </div>
-          <div className="space-y-1.5 my-auto">
-            <div className="h-2.5 w-3/4 rounded bg-[#6B1829]/70" />
-            <div className="h-2.5 w-1/2 rounded bg-[#F5EFE6]/15" />
-            <div className="h-2.5 w-5/6 rounded bg-[#E2C799]/30" />
-          </div>
-          <div className="flex items-center justify-between text-[8px] font-mono text-[#F5EFE6]/55">
-            <span>RADIO TICKER</span>
-            <span>HEATMAP</span>
           </div>
         </div>
       );
@@ -129,90 +93,6 @@ export function ProjectCardVisual({ id }: ProjectCardVisualProps) {
             </div>
           </div>
           <span className="text-[8px] font-mono text-[#F5EFE6]/50">GEMINI EXAM VERIFIER</span>
-        </div>
-      );
-
-    case "turfout":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <span className="text-[9px] font-mono text-[#E2C799]">LIVE SCOREBOARD</span>
-          <div className="flex items-center justify-between px-2 py-2.5 rounded bg-[#251117] border border-[#F5EFE6]/10 my-auto">
-            <span className="font-display text-xl font-bold text-[#F5EFE6]">142/3</span>
-            <span className="font-mono text-[9px] text-[#E2C799]">VS</span>
-            <span className="font-display text-xl font-bold text-[#F5EFE6]/50">118/6</span>
-          </div>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/50">CRICKET &bull; FOOTBALL</span>
-        </div>
-      );
-
-    case "bankitis":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[9px] font-mono text-[#E2C799]">
-            <span>UPI CORE</span>
-            <span>PIN LOCK</span>
-          </div>
-          <div className="flex justify-center gap-1.5 my-auto">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <span
-                key={i}
-                className="w-5 h-6 rounded bg-[#251117] border border-[#E2C799]/35 flex items-center justify-center font-mono text-[10px] text-[#E2C799]"
-              >
-                &bull;
-              </span>
-            ))}
-          </div>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/50">PDF / CSV LEDGER</span>
-        </div>
-      );
-
-    case "reviewguard":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <span className="text-[9px] font-mono text-[#E2C799]">NLP CLASSIFIER</span>
-          <div className="space-y-1.5 my-auto">
-            <div className="flex justify-between text-[9px] font-mono text-[#F5EFE6]/80">
-              <span>AUTHENTICITY</span>
-              <span className="text-[#E2C799]">94.2%</span>
-            </div>
-            <div className="h-2 w-full bg-[#251117] rounded-full overflow-hidden">
-              <div className="h-full w-[94%] bg-[#6B1829]" />
-            </div>
-          </div>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/50">SCIKIT-LEARN + FASTAPI</span>
-        </div>
-      );
-
-    case "hash":
-      return (
-        <div className="w-full h-36 rounded-lg bg-[#1A0A0E] border border-[#F5EFE6]/12 p-3.5 flex flex-col justify-between">
-          <span className="text-[9px] font-mono text-[#E2C799]">CONSENSUS LAB</span>
-          <div className="grid grid-cols-3 gap-2 my-auto">
-            <div className="h-10 rounded border border-[#E2C799]/40 bg-[#6B1829]/30 flex items-center justify-center font-mono text-[8px]">
-              BLK #01
-            </div>
-            <div className="h-10 rounded border border-[#E2C799]/40 bg-[#6B1829]/50 flex items-center justify-center font-mono text-[8px]">
-              BLK #02
-            </div>
-            <div className="h-10 rounded border border-[#E2C799]/70 bg-[#6B1829] flex items-center justify-center font-mono text-[8px]">
-              BLK #03
-            </div>
-          </div>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/50">CLOUDFLARE WORKERS</span>
-        </div>
-      );
-
-    case "sankys":
-    case "grubmonkeys":
-      return (
-        <div className="w-full h-36 rounded-lg bg-gradient-to-br from-[#4A101D] to-[#1A0A0E] border border-[#E2C799]/25 p-3.5 flex flex-col justify-between">
-          <span className="text-[9px] font-mono text-[#E2C799]">
-            {id === "grubmonkeys" ? "THREE.JS 3D DINER" : "BANGALORE BRAND"}
-          </span>
-          <p className="font-serif italic text-2xl text-[#F5EFE6] my-auto">
-            {id === "grubmonkeys" ? "60s Retro 3D" : "Sanky's House"}
-          </p>
-          <span className="text-[8px] font-mono text-[#F5EFE6]/60">LIVE PRODUCTION SITE</span>
         </div>
       );
 
