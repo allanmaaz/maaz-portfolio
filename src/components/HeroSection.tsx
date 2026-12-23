@@ -118,7 +118,7 @@ export function HeroSection() {
           {/* Mobile Centered Wordmark inside Frame */}
           <motion.div
             style={{ opacity: heroUiOpacity }}
-            className="absolute top-20 inset-x-0 z-20 flex sm:hidden flex-col items-center text-center text-[#240A10] pointer-events-none"
+            className="absolute top-[70px] inset-x-0 z-20 flex sm:hidden flex-col items-center text-center text-[#240A10] pointer-events-none"
           >
             <MonogramLogo className="w-7 h-7 mb-2" color="#240A10" />
             <div className="flex items-baseline gap-1.5 leading-none uppercase">
@@ -154,7 +154,7 @@ export function HeroSection() {
                   : { x: tilt.x, y: tilt.y, rotateX: tilt.rx, rotateY: tilt.ry, scale: 1 }
               }
               transition={{ type: "spring", stiffness: 130, damping: 18 }}
-              className="relative shrink-0 w-[80vh] h-[80vh] sm:w-[94vh] sm:h-[94vh] max-w-none flex items-end justify-center animate-portrait-breathe"
+              className="relative shrink-0 hero-portrait-size max-w-none flex items-end justify-center animate-portrait-breathe"
             >
               <FluidPortraitReveal
                 baseSrc="/portrait-cutout.webp"

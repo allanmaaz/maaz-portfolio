@@ -43,6 +43,26 @@
   }
 }
 
+/* Keep mobile hero portrait strictly below the centered wordmark on all phone heights */
+.hero-portrait-size {
+  width: min(126vw, calc(100vh - 175px));
+  height: min(126vw, calc(100vh - 175px));
+}
+
+@supports (height: 100svh) {
+  .hero-portrait-size {
+    width: min(126vw, calc(100svh - 175px));
+    height: min(126vw, calc(100svh - 175px));
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-portrait-size {
+    width: 94vh;
+    height: 94vh;
+  }
+}
+
 /* Signature chamfered card geometry */
 .notched-card {
   clip-path: polygon(
