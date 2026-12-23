@@ -2,9 +2,17 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://allanmaaz.pages.dev/" />
+    <link
+      rel="preload"
+      as="image"
+      href="/portrait-cutout.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <title>Mohammed Maaz — Systems, AI &amp; Full-Stack Engineer</title>
     <meta
@@ -28,8 +36,12 @@
       property="og:description"
       content="Explore AIGENTRA, Sansend, SAYN, Blud, SentinelFlow, and 12+ live production deployments engineered by Mohammed Maaz."
     />
-    <meta property="og:image" content="https://allanmaaz.pages.dev/portrait.png" />
-    <meta property="og:image:alt" content="Mohammed Maaz portrait" />
+    <meta property="og:image" content="https://allanmaaz.pages.dev/og-image.jpg?v=1" />
+    <meta property="og:image:secure_url" content="https://allanmaaz.pages.dev/og-image.jpg?v=1" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mohammed Maaz — Systems, AI & Full-Stack Engineer" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -39,7 +51,8 @@
       name="twitter:description"
       content="Explore AIGENTRA, Sansend, SAYN, Blud, SentinelFlow, and 12+ live production deployments engineered by Mohammed Maaz."
     />
-    <meta name="twitter:image" content="https://allanmaaz.pages.dev/portrait.png" />
+    <meta name="twitter:image" content="https://allanmaaz.pages.dev/og-image.jpg?v=1" />
+    <meta name="twitter:image:alt" content="Mohammed Maaz — Systems, AI & Full-Stack Engineer" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -49,7 +62,7 @@
         "name": "Mohammed Maaz",
         "alternateName": "allanmaaz",
         "url": "https://allanmaaz.pages.dev/",
-        "image": "https://allanmaaz.pages.dev/portrait.png",
+        "image": "https://allanmaaz.pages.dev/og-image.jpg",
         "email": "mailto:allanmaazimdad@gmail.com",
         "jobTitle": "Systems, AI & Full-Stack Engineer",
         "sameAs": [
@@ -77,8 +90,19 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
   </head>
-  <body class="min-h-screen bg-[#F5EFE6] text-[#240A10] font-sans antialiased selection:bg-[#6B1829] selection:text-[#F5EFE6] overflow-x-hidden">
+  <body class="min-h-screen bg-[#F5EFE6] text-[#240A10] font-sans antialiased selection:bg-[#6B1829] selection:text-[#F5EFE6] overflow-x-safe">
     <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;text-align:center;font-family:system-ui,sans-serif;color:#240A10;background:#F5EFE6">
+        <h1>Mohammed Maaz</h1>
+        <p>Systems, AI &amp; Full-Stack Engineer. Please enable JavaScript to view the interactive portfolio.</p>
+        <p>
+          <a href="https://github.com/allanmaaz">GitHub</a> &middot;
+          <a href="https://www.linkedin.com/in/allanmaaz/">LinkedIn</a> &middot;
+          <a href="mailto:allanmaazimdad@gmail.com">Email</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

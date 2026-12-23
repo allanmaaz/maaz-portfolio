@@ -69,7 +69,7 @@ export function HallOfFameSection() {
     >
       {/* Desktop Sticky Horizontal-Gliding Hall of Fame */}
       <div ref={desktopStageRef} className="hidden md:block relative h-[320vh]">
-        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-20 pb-10 px-8">
+        <div className="sticky top-0 h-screen-safe w-full overflow-hidden flex flex-col justify-between pt-20 pb-10 px-8">
           <div className="max-w-[1380px] w-full mx-auto flex items-end justify-between gap-8 pb-6 border-b border-[#F5EFE6]/12 shrink-0">
             <h2 className="leading-[0.88] uppercase">
               <span className="block font-display text-4xl lg:text-6xl font-bold text-[#F5EFE6]">

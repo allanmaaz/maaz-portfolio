@@ -50,15 +50,26 @@ export function FluidPortraitReveal({
     const revealImg = new Image();
     revealImg.src = revealSrc;
 
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let rafId = 0;
     let time = 0;
     let autoPhase = 0;
+    let inView = true;
+    let pageVisible = !document.hidden;
     const mountTime = performance.now();
     const AUTO_START_DELAY_MS = 2600;
 
+    const getDpr = () => {
+      const cap = window.innerWidth < 640 ? 1.5 : 2;
+      return Math.min(window.devicePixelRatio || 1, cap);
+    };
+
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = getDpr();
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       maskCanvas.width = canvas.width;
@@ -66,8 +77,13 @@ export function FluidPortraitReveal({
     };
 
     resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(resize);
+      ro.observe(container);
+    } else {
+      window.addEventListener("resize", resize);
+    }
 
     const drawContainBottom = (
       targetCtx: CanvasRenderingContext2D,
@@ -85,17 +101,22 @@ export function FluidPortraitReveal({
     };
 
     const render = () => {
+      rafId = 0;
+      if (!inView || !pageVisible) return;
+
       time += 0.045;
       autoPhase += 0.022;
       const cw = canvas.width;
       const ch = canvas.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = getDpr();
+      const maxAmbientBlobs = window.innerWidth < 640 ? 70 : 140;
 
       // Autonomous multi-point wandering reveal when user is not actively hovering
       const now = performance.now();
       const elapsedAfterDelay = now - mountTime - AUTO_START_DELAY_MS;
       const autoRamp = Math.min(1, Math.max(0, elapsedAfterDelay / 900));
       if (
+        !prefersReducedMotion &&
         !lockedRef.current &&
         elapsedAfterDelay > 0 &&
         now - lastHoverTimeRef.current > 900
@@ -135,8 +156,8 @@ export function FluidPortraitReveal({
             }
           }
 
-          if (blobsRef.current.length > 140) {
-            blobsRef.current.splice(0, blobsRef.current.length - 140);
+          if (blobsRef.current.length > maxAmbientBlobs) {
+            blobsRef.current.splice(0, blobsRef.current.length - maxAmbientBlobs);
           }
         }
       }
@@ -218,11 +239,38 @@ export function FluidPortraitReveal({
       rafId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    const ensureLoop = () => {
+      if (!rafId && inView && pageVisible) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          if (inView) ensureLoop();
+        },
+        { threshold: 0 },
+      );
+      io.observe(container);
+    }
+
+    const handleVisibility = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) ensureLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    ensureLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (ro) ro.disconnect();
+      else window.removeEventListener("resize", resize);
+      if (io) io.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [revealSrc]);
 
@@ -274,6 +322,9 @@ export function FluidPortraitReveal({
       <img
         src={baseSrc}
         alt={alt}
+        width={900}
+        height={900}
+        fetchPriority="high"
         className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_40px_rgba(74,16,29,0.2)] pointer-events-none"
       />
       <canvas

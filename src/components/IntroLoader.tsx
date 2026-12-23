@@ -3,9 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MonogramLogo } from "./SignatureSvg";
 
 const PRELOAD_ASSETS = [
-  "/portrait-cutout.png",
-  "/portrait-cartoon.png",
-  "/portrait.png",
+  "/portrait-cutout.webp",
+  "/portrait-cartoon.webp",
 ];
 
 const MIN_DISPLAY_MS = 1250;

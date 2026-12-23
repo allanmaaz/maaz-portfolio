@@ -38,16 +38,6 @@ export default function App() {
     return () => window.removeEventListener("popstate", syncPath);
   }, []);
 
-  // Reload from top ("/") whenever crossing between mobile (<640px) and desktop (>=640px)
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const handleBreakpointChange = () => {
-      window.location.href = "/";
-    };
-    mq.addEventListener("change", handleBreakpointChange);
-    return () => mq.removeEventListener("change", handleBreakpointChange);
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <IntroLoader />

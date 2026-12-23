@@ -20,7 +20,7 @@ const FAN_CARDS: FanCardData[] = [
   { name: "AIGENTRA", tag: "308 TESTS", img: "/cards/aigentra.jpg", rot: -14, targetY: 40, offsetFromCenter: -3, z: "z-0" },
   { name: "SANSEND", tag: "50GB+ S3", img: "/cards/sansend.jpg", rot: -9, targetY: 20, offsetFromCenter: -2, z: "z-10" },
   { name: "SAYN", tag: "ANDROID IME", img: "/cards/sayn.jpg", rot: -4, targetY: 8, offsetFromCenter: -1, z: "z-20" },
-  { name: "MAAZ", tag: "PORTRAIT", img: "/portrait.png", rot: 0, targetY: -8, offsetFromCenter: 0, z: "z-30" },
+  { name: "MAAZ", tag: "PORTRAIT", img: "/portrait.jpg", rot: 0, targetY: -8, offsetFromCenter: 0, z: "z-30" },
   { name: "SENTINEL", tag: "5-AGENT AI", img: "/cards/sentinel.jpg", rot: 4, targetY: 8, offsetFromCenter: 1, z: "z-20" },
   { name: "ZWAPY", tag: "GEMINI AI", img: "/cards/zwapy.jpg", rot: 9, targetY: 20, offsetFromCenter: 2, z: "z-10" },
   { name: "GRUB 3D", tag: "THREE.JS", img: "/cards/grub3d.jpg", rot: 14, targetY: 40, offsetFromCenter: 3, z: "z-0" },
@@ -60,6 +60,8 @@ function AnimatedFanCard({
       <img
         src={card.img}
         alt={card.name}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/90 via-[#1A0A0E]/15 to-[#1A0A0E]/40" />

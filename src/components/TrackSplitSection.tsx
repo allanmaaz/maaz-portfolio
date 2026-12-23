@@ -35,8 +35,12 @@ export function TrackSplitSection() {
         className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/4 w-72 h-72 pointer-events-none select-none"
       >
         <img
-          src="/portrait-cutout.png"
+          src="/portrait-cutout.webp"
           alt=""
+          width={900}
+          height={900}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain drop-shadow-[0_18px_28px_rgba(74,16,29,0.22)]"
         />
       </motion.div>
@@ -48,8 +52,12 @@ export function TrackSplitSection() {
         className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-72 h-72 pointer-events-none select-none"
       >
         <img
-          src="/portrait-cartoon.png"
+          src="/portrait-cartoon.webp"
           alt=""
+          width={900}
+          height={900}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-contain scale-x-[-1] drop-shadow-[0_18px_28px_rgba(74,16,29,0.22)]"
         />
       </motion.div>

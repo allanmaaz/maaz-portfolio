@@ -59,6 +59,8 @@ export function CollageSection() {
               <img
                 src="/cards/threads.jpg"
                 alt="Threads and DSA"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
@@ -108,6 +110,8 @@ export function CollageSection() {
               <img
                 src="/cards/web3d.jpg"
                 alt="3D and Web Production"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
@@ -138,6 +142,8 @@ export function CollageSection() {
               <img
                 src="/cards/aigentra.jpg"
                 alt="AIGENTRA Cryptographic Seal"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/55 to-[#1A0A0E]/35" />
@@ -214,6 +220,8 @@ export function CollageSection() {
               <img
                 src="/cards/hackathons.jpg"
                 alt="Hackathons"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />
@@ -297,6 +305,8 @@ export function CollageSection() {
               <img
                 src="/cards/sentinel.jpg"
                 alt="Edge and Autonomy"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 group-hover:scale-105 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A0A0E]/95 via-[#1A0A0E]/45 to-[#1A0A0E]/30" />

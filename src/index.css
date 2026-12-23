@@ -22,6 +22,27 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Safe mobile viewport height & sticky-friendly horizontal clipping */
+.h-screen-safe {
+  height: 100vh;
+}
+
+@supports (height: 100svh) {
+  .h-screen-safe {
+    height: 100svh;
+  }
+}
+
+.overflow-x-safe {
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  .overflow-x-safe {
+    overflow-x: clip;
+  }
+}
+
 /* Signature chamfered card geometry */
 .notched-card {
   clip-path: polygon(

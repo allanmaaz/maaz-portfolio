@@ -71,7 +71,7 @@ export function HeroSection() {
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setTilt({ x: 0, y: 0, rx: 0, ry: 0 })}
-        className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-[#4A101D]"
+        className="sticky top-0 h-screen-safe w-full overflow-hidden flex items-center justify-center bg-[#4A101D]"
       >
         {/* Outer Maroon Topography & Marquee (revealed as the beige Hero frame shrinks) */}
         <TopographyBg variant="dark" />
@@ -157,8 +157,8 @@ export function HeroSection() {
               className="relative shrink-0 w-[80vh] h-[80vh] sm:w-[94vh] sm:h-[94vh] max-w-none flex items-end justify-center animate-portrait-breathe"
             >
               <FluidPortraitReveal
-                baseSrc="/portrait-cutout.png"
-                revealSrc="/portrait-cartoon.png"
+                baseSrc="/portrait-cutout.webp"
+                revealSrc="/portrait-cartoon.webp"
                 alt="Mohammed Maaz"
                 locked={cartoonLocked}
               />

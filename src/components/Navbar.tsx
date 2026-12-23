@@ -138,7 +138,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-50 bg-[#1A0A0E] text-[#F5EFE6] flex flex-col justify-between p-6 sm:p-10"
+          className="fixed inset-0 z-50 bg-[#1A0A0E] text-[#F5EFE6] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
         >
           <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between">
             <div className="flex flex-col leading-[0.88]">
